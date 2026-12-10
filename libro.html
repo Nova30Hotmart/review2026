@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026: ganó la estrategia · Hotmart LATAM</title>
+<style>
+/* VOICE: Hotmart Review 2026 en formato libro: directo, festivo, datos primero y luego qué hacer.
+   IDEA: cada página es una pantalla del Review: color plano, número gigante, ilustración que entra de golpe.
+   PICTURE: estrellas de cuatro puntas, estallido naranja, lupa, cohete, 2027 en llamas; galería de eventos en portada.
+   COLOUR and TYPE: amarillo #FFD451, naranja #FF4001, lila #B08AFB, azul #33C1F1, crema #F7F2EA, negro; solo Hotmart Sans.
+   LAYOUT: escenario 1600×900 escalado, márgenes de 120px, tarjetas crema con borde negro y sombra sólida, HUD en píldora. */
+@font-face{font-family:"Hotmart Sans";src:url("fonts/HotmartSansLight.woff2") format("woff2");font-weight:300;font-display:block}
+@font-face{font-family:"Hotmart Sans";src:url("fonts/HotmartSansRegular.woff2") format("woff2");font-weight:400;font-display:block}
+@font-face{font-family:"Hotmart Sans";src:url("fonts/HotmartSansBold.woff2") format("woff2");font-weight:700;font-display:block}
+:root{color-scheme:light;--ink:#111;--yel:#FFD451;--or:#FF4001;--lil:#B08AFB;--blu:#33C1F1;--crm:#F7F2EA;--blk:#0D0D0D;
+--s:"Hotmart Sans",system-ui,-apple-system,sans-serif;--ease:cubic-bezier(.2,.8,.2,1);--pop:cubic-bezier(.2,.9,.25,1.3);--gx:120px;--top:96px;--bottom:120px}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{color:var(--ink);font-family:var(--s);overflow:hidden;-webkit-font-smoothing:antialiased;transition:background .3s}
+p,h1,h2,h3{margin:0}
+img{height:auto}
+.deck{position:fixed;inset:0;overflow:hidden}
+.stage{width:1600px;height:900px;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--k,1))}
+.slide{position:absolute;inset:0;padding:var(--top) var(--gx) var(--bottom);display:flex;flex-direction:column;visibility:hidden;pointer-events:none;overflow:hidden;background:var(--bgc)}
+.bg-y{--bgc:#FFD451;--hot:#FF4001}.bg-o{--bgc:#FF4001;--hot:#FFD451;color:#fff}.bg-l{--bgc:#B08AFB;--hot:#fff}.bg-b{--bgc:#33C1F1;--hot:#fff}.bg-c{--bgc:#F7F2EA;--hot:#FF4001}.bg-k{--bgc:#0D0D0D;--hot:#FFD451;color:#fff}
+.slide.on{visibility:visible;pointer-events:auto;z-index:2;animation:iris .5s cubic-bezier(.6,0,.3,1) both;will-change:clip-path}
+.slide.on.out{z-index:1;animation:none;pointer-events:none}
+.slide.out{visibility:visible;z-index:1}
+@keyframes iris{from{clip-path:circle(0% at 50% 50%)}to{clip-path:circle(75% at 50% 50%)}}
+.body{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2}
+.brand{position:absolute;top:38px;right:var(--gx);height:26px;z-index:6}
+/* animación */
+.a{opacity:0}
+.on .a{animation:rise .7s var(--ease) both;animation-delay:calc(.2s + var(--dl,0s)*.45)}
+.on .a.pop{animation-name:pop;animation-duration:.8s;animation-timing-function:var(--pop)}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.4) rotate(-6deg)}100%{opacity:1;transform:none}}
+.w{display:inline-block;opacity:0}
+.on .w{animation:word .6s var(--pop) both;animation-delay:calc(.2s + var(--dl,0s)*.45 + var(--i)*35ms)}
+@keyframes word{from{opacity:0;transform:translateY(.45em) rotate(4deg)}to{opacity:1;transform:none}}
+@keyframes spin{to{rotate:360deg}}@keyframes tw{50%{transform:scale(.55) rotate(25deg);opacity:.5}}
+@keyframes bob{50%{transform:translateY(-12px)}}
+@keyframes gx{to{transform:scaleX(1)}}@keyframes gy{to{transform:scaleY(1)}}
+@keyframes dash{to{stroke-dashoffset:var(--off)}}
+@keyframes stripes{to{background-position:56px 0}}
+/* decoración: siempre dentro del escenario, en los márgenes */
+.dz{position:absolute;z-index:1;pointer-events:none;opacity:0}
+.on .dz{animation:pop .8s var(--pop) .6s both}
+.on .dz.spin{animation:pop .8s var(--pop) .6s both,spin 18s linear 1.4s infinite}
+.on .dz.tw{animation:pop .8s var(--pop) .7s both,tw 2.6s ease-in-out 1.5s infinite}
+.on .dz.tw.d2{animation:pop .8s var(--pop) .85s both,tw 2.2s ease-in-out 1.9s infinite}
+.rings{position:absolute;left:50%;top:60%;width:2200px;height:2200px;translate:-50% -50%;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 60px,rgba(120,20,45,.55) 60px 67px);z-index:0;pointer-events:none}
+.on .rings{animation:rg 7s linear infinite}@keyframes rg{to{transform:scale(1.06)}}
+/* tipo */
+.ey{display:inline-flex;align-self:flex-start;align-items:center;gap:12px;padding:9px 20px 9px 10px;border-radius:99px;background:var(--crm);color:var(--ink);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);font:700 17px/1 var(--s)}
+.ey:not(:has(i)){padding-left:20px}
+.ey i{font-style:normal;display:grid;place-items:center;min-width:34px;height:34px;padding:0 6px;border-radius:99px;background:var(--or);color:#fff;font-size:16px}
+.bg-c .ey{background:#fff}
+.title{font:700 64px/1.02 var(--s);letter-spacing:-.035em;text-wrap:balance;margin-top:22px;max-width:1260px}
+.hot{color:var(--hot)}
+.lede{font:400 24px/1.45 var(--s);max-width:680px;margin-top:20px;opacity:.92}
+.lede b,.txt b{font-weight:700}
+.txt{font:400 19px/1.45 var(--s)}
+.lb{font:700 14px/1.3 var(--s);letter-spacing:.14em;text-transform:uppercase}
+.big{font:700 160px/.9 var(--s);letter-spacing:-.05em;color:var(--ink);margin-top:8px}
+/* tarjetas */
+.cd{background:var(--crm);color:var(--ink);border:3px solid var(--ink);border-radius:22px;box-shadow:8px 8px 0 var(--ink);padding:26px 28px}
+.so{margin-top:34px;display:grid;grid-template-columns:240px 1fr;gap:28px;align-items:center;padding:22px 30px;border-radius:20px;background:var(--ink);color:#fff;border:3px solid var(--ink);box-shadow:8px 8px 0 rgba(17,17,17,.35)}
+.so span{font:700 14px/1.3 var(--s);letter-spacing:.16em;text-transform:uppercase;color:var(--yel)}
+.so p{font:400 24px/1.4 var(--s)}
+.bg-k .so,.bg-o .so{background:var(--crm);color:var(--ink)}.bg-k .so span,.bg-o .so span{color:var(--or)}
+.ill{display:flex;align-items:flex-end;justify-content:center;height:360px;border-bottom:4px solid var(--ink)}
+.ill img{max-height:100%;width:auto}
+.on .ill img{animation:bob 4s ease-in-out 1.6s infinite}
+/* índice */
+.toc{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+.tc{display:flex;flex-direction:row;align-items:center;gap:16px;min-height:96px;padding:16px 22px;border-radius:20px;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);color:var(--ink);text-decoration:none;transition:transform .3s var(--pop)}
+.tc:hover,.tc:focus-visible{transform:translate(-3px,-5px) rotate(-1deg);outline:none}
+.tc b{font:700 36px/1 var(--s);letter-spacing:-.03em;min-width:56px}
+.tc strong{font:700 21px/1.15 var(--s);letter-spacing:-.01em}
+.tc-o{background:var(--or);color:#fff}.tc-l{background:var(--lil)}.tc-b{background:var(--blu)}.tc-y{background:var(--yel)}.tc-w{background:#fff}.tc-k{background:var(--ink);color:#fff}.tc-k b{color:var(--yel)}
+/* escalera */
+.stairs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:end;height:300px}
+.step{display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.step:nth-child(1) .blk{height:190px}.step:nth-child(2) .blk{height:240px}.step:nth-child(3) .blk{height:296px}
+.blk{background:var(--c);border:3px solid var(--ink);border-radius:18px 18px 0 0;box-shadow:6px 0 0 var(--ink);transform-origin:bottom;transform:scaleY(0);padding:20px 22px;color:var(--ink)}
+.on .blk{animation:gy 1s var(--pop) both;animation-delay:calc(.35s + var(--dl))}
+.blk b{display:block;font:700 66px/1 var(--s);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.blk .n{display:block;font:700 16px/1 var(--s);letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
+.blk em{display:block;font:400 15px/1.3 var(--s);font-style:normal;margin-top:8px;opacity:.8}
+/* crecimiento y mapa de calor */
+.mt{display:grid;grid-template-columns:170px 1fr 64px;gap:14px;align-items:center;font:400 16px/1.2 var(--s)}
+.mt b{font:700 22px/1 var(--s);text-align:right;font-variant-numeric:tabular-nums}
+.rail{position:relative;height:22px;border-radius:22px;background:#ECE6DC;border:2px solid var(--ink);overflow:hidden}
+.rail i{position:absolute;top:0;bottom:0;left:0;width:var(--w);background:var(--blu);transform-origin:left;transform:scaleX(0);border-right:2px solid var(--ink)}
+.rail i.hotf{background:var(--or)}
+.rail i.hotf::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.22) 0 12px,transparent 12px 24px);background-size:56px 100%;animation:stripes 1.2s linear infinite}
+.on .rail i{animation:gx 1.6s var(--ease) both;animation-delay:calc(.35s + var(--dl,.4s))}
+.hm{display:grid;grid-template-columns:150px repeat(12,1fr);gap:4px;font:400 13px/1 var(--s)}
+.hm span{height:31px;display:flex;align-items:center;justify-content:center;border-radius:6px;font-variant-numeric:tabular-nums}
+.hm .h{height:18px;font:700 11px/1 var(--s);letter-spacing:.1em;text-transform:uppercase;opacity:.7}
+.hm .n{justify-content:flex-start;font-size:14px}
+.hm .c{opacity:0}
+.on .hm .c{animation:pop .5s var(--pop) both;animation-delay:calc(.35s + var(--dl))}
+.lg{display:flex;gap:20px;flex-wrap:wrap;font:400 14px/1 var(--s);margin-top:12px}
+.lg span{display:flex;gap:8px;align-items:center}.lg span::before{content:"";width:13px;height:13px;border-radius:4px;background:var(--c);border:2px solid var(--ink)}
+.chip{background:var(--crm);color:var(--ink);border:3px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--ink);padding:18px 22px}
+.chip b{display:block;font:700 44px/1 var(--s);letter-spacing:-.03em}
+.chip>span{display:block;font:700 12px/1.35 var(--s);letter-spacing:.14em;text-transform:uppercase;margin-top:10px;opacity:.75}
+/* dona */
+.donut{position:relative;width:360px;height:360px;flex:none}
+.donut svg{width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
+.donut circle{fill:none;stroke-width:44}
+.donut .bg{stroke:var(--crm);stroke:#fff;filter:drop-shadow(0 0 0 var(--ink))}
+.donut .fg{stroke:var(--or);stroke-dasharray:1232;stroke-dashoffset:1232}
+.donut::before{content:"";position:absolute;inset:-4px;border-radius:50%;border:4px solid var(--ink)}
+.donut::after{content:"";position:absolute;inset:calc(10% + 2px);border-radius:50%;border:4px solid var(--ink)}
+.on .donut .fg{animation:dash 2.2s var(--ease) .8s both}
+.donut .c{position:absolute;inset:0;display:grid;place-content:center;text-align:center;z-index:2}
+.donut .c b{font:700 104px/1 var(--s);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.donut .c>span{font:700 15px/1.3 var(--s);max-width:190px;margin:8px auto 0}
+/* barra apilada */
+.stk{display:flex;height:72px;border-radius:16px;overflow:hidden;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);background:#fff}
+.stk i{display:flex;align-items:center;justify-content:center;font:700 15px/1 var(--s);font-style:normal;color:var(--ink);background:var(--c);width:var(--w);transform-origin:left;transform:scaleX(0);white-space:nowrap;overflow:hidden;border-right:2px solid var(--ink)}
+.stk i:last-child{border-right:0}
+.on .stk i{animation:gx .9s var(--ease) both;animation-delay:calc(.35s + var(--dl))}
+/* separador de reglas */
+.rocket{position:absolute;right:190px;top:110px;width:290px;z-index:1}
+.rocket img{position:relative;z-index:2;width:100%}
+.rocket .beams{position:absolute;left:0;right:0;top:56%;height:330px;z-index:1;transform-origin:top;transform:scaleY(0)}
+.on .rocket .beams{animation:gy 1.2s var(--ease) 1.1s both}
+.rocket .beams i{position:absolute;top:0;bottom:0;background:var(--lil);border:3px solid var(--ink);border-top:0;border-radius:0 0 40px 40px}
+.rocket .beams i:nth-child(1){left:17.4%;width:18.6%}.rocket .beams i:nth-child(2){left:40.4%;width:19%;bottom:-40px}.rocket .beams i:nth-child(3){left:65.1%;width:18.6%}
+.on .rocket{animation:launch 1.4s var(--ease) .3s both}
+@keyframes launch{from{opacity:0;transform:translateY(260px)}to{opacity:1;transform:none}}
+/* reglas */
+.rn{font:700 220px/.8 var(--s);letter-spacing:-.06em;color:var(--nc,var(--or));-webkit-text-stroke:5px var(--ink);text-shadow:10px 10px 0 var(--ink);padding-bottom:10px}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px}
+.row3 h3{font:700 14px/1 var(--s);letter-spacing:.16em;text-transform:uppercase;color:var(--or);margin-bottom:12px}
+.row3 p{font:400 18px/1.42 var(--s)}
+.row3 .cd{padding:22px 24px}
+.vz{margin-top:30px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;max-width:1260px}
+.vz .av{width:86px;height:86px;border-radius:50%;border:4px solid var(--ink);overflow:hidden;background:var(--ink);display:grid;place-items:center;box-shadow:4px 4px 0 var(--ink)}
+.vz .av img{width:100%;height:100%;object-fit:cover}
+.vz .ini{font:700 28px/1 var(--s);color:var(--yel)}
+.vz q{display:block;quotes:none;font:700 26px/1.3 var(--s);letter-spacing:-.01em;text-wrap:balance}
+.vz q::before{content:"“";color:var(--hot)}.vz q::after{content:"”";color:var(--hot)}
+.bg-y .vz q::before,.bg-y .vz q::after,.bg-c .vz q::before,.bg-c .vz q::after{color:var(--or)}
+.vz cite{display:block;margin-top:8px;font:400 15px/1.4 var(--s);font-style:normal;opacity:.85}
+.vz cite em{font-style:normal;font-weight:700}
+/* anexo */
+.tb{width:100%;border-collapse:collapse;font:400 17px/1.25 var(--s)}
+.tb th{text-align:left;font:700 12px/1 var(--s);letter-spacing:.14em;text-transform:uppercase;padding:14px 16px 12px 0;border-bottom:3px solid var(--ink)}
+.tb td{padding:12px 16px 12px 0;border-bottom:2px solid rgba(17,17,17,.15)}
+.tb tr:last-child td{border-bottom:0}
+.tb td:first-child{font-weight:700;font-size:19px}
+.tb td:last-child{color:var(--or);font-weight:700}
+.qs{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:24px}
+.q{border:3px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--ink);padding:18px 20px}
+.q b{display:block;font:700 14px/1 var(--s);letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
+.q p{font:400 16px/1.4 var(--s)}
+/* cierre */
+.y27{display:flex;align-items:flex-end;justify-content:center}
+.y27 img:first-child{width:48.5%}.y27 img:last-child{width:50.5%;margin-left:-2%}
+.on .y27{animation:pop .9s var(--pop) .6s both}
+.mg{display:grid;grid-template-columns:repeat(2,1fr);gap:16px 34px;margin-top:26px;font:400 15px/1.45 var(--s)}
+.mg b{display:block;font:700 12px/1 var(--s);letter-spacing:.16em;text-transform:uppercase;margin-bottom:6px}
+.legal{margin-top:26px;font:400 13px/1.5 var(--s);max-width:1360px;opacity:.75}
+/* bloqueado */
+.lockart{position:absolute;right:170px;top:200px;width:400px;height:400px;z-index:1}
+.lockart .burst{position:absolute;inset:0;width:100%;height:100%}
+.on .lockart .burst{animation:spin 24s linear 1.4s infinite}
+.lockart .lock{position:absolute;left:30%;top:26%;width:40%}
+.cta{display:inline-flex;align-items:center;gap:12px;background:var(--crm);color:var(--ink);border:3px solid var(--ink);border-radius:14px;font:700 22px/1 var(--s);padding:22px 32px;cursor:pointer;box-shadow:6px 6px 0 var(--ink);text-decoration:none;transition:transform .25s var(--pop)}
+.bg-y .cta{background:var(--or);color:#fff}
+.cta:hover{transform:translate(-2px,-3px)}
+.cta:focus-visible{outline:3px solid var(--blu);outline-offset:3px}
+/* fotos de portada (sin cambios en la galería) */
+.mq{position:absolute;top:0;bottom:0;right:0;width:var(--mw,40%);overflow:hidden;z-index:1;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%);mask-image:linear-gradient(90deg,transparent 0,#000 22%)}
+.mq::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,var(--bgc) 0,transparent 16%,transparent 78%,var(--bgc) 100%)}
+.mq .rot{position:absolute;top:-14%;bottom:-14%;left:-4%;right:-8%;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;transform:rotate(-5deg)}
+.mq .c{display:flex;flex-direction:column;animation:mqUp 40s linear infinite}
+.mq .c.rev{animation-name:mqDown}
+.t{margin-bottom:16px;border-radius:14px;aspect-ratio:var(--ar,4/5);flex:none;background-size:cover;background-position:center;box-shadow:inset 0 0 0 1px rgba(239,234,226,.1)}
+@keyframes mqUp{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+@keyframes mqDown{from{transform:translateY(-50%)}to{transform:translateY(0)}}
+/* Black November */
+.note{font:400 14px/1.45 var(--s);opacity:.75;margin-top:16px;max-width:1300px}
+.bnl{margin-top:30px;display:grid;gap:14px;padding:26px 32px}
+.bnr{display:grid;grid-template-columns:56px 360px 1fr 130px;gap:20px;align-items:center}
+.bnr .rk{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--ink);color:var(--yel);font:700 24px/1 var(--s)}
+.bnr .nm{font:700 24px/1.15 var(--s)}.bnr .nm em{display:block;font:700 12px/1.3 var(--s);font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:var(--or);margin-top:4px}
+.bnr .bt{height:34px;border-radius:34px;background:#ECE6DC;border:3px solid var(--ink);overflow:hidden;position:relative}
+.bnr .bt i{position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--c);border-right:3px solid var(--ink);transform-origin:left;transform:scaleX(0)}
+.on .bnr .bt i{animation:gx 1.4s var(--ease) both;animation-delay:calc(.2s + var(--dl))}
+.bnr b{font:700 46px/1 var(--s);letter-spacing:-.04em;text-align:right;font-variant-numeric:tabular-nums}
+.bnf{display:grid;grid-template-columns:1fr 470px;gap:40px;margin-top:26px;align-items:stretch}
+.sb{display:grid;grid-template-columns:170px 1fr;gap:16px;align-items:center;margin-top:18px;font:400 17px/1.2 var(--s)}
+.sb .stk{height:58px}
+.bags{display:flex;gap:40px;align-items:flex-end;justify-content:center;height:230px;margin-top:10px}
+.bag{display:flex;flex-direction:column;align-items:center;gap:8px;font:700 14px/1.2 var(--s);text-align:center}
+.bag b{font:700 46px/1 var(--s);letter-spacing:-.04em}
+.bag .col{width:86px;height:var(--h);background:#fff;border:3px solid var(--ink);border-radius:14px 14px 0 0;transform-origin:bottom;transform:scaleY(0)}
+.bag.or .col{background:var(--or)}
+.on .bag .col{animation:gy 1s var(--pop) both;animation-delay:calc(.2s + var(--dl))}
+.up{display:flex;gap:14px;align-items:center;margin-top:16px;padding-top:14px;border-top:3px solid var(--ink)}
+.up b{flex:none;font:700 40px/1 var(--s);letter-spacing:-.03em}.up span{font:400 16px/1.35 var(--s)}
+.ap{display:grid;grid-template-columns:520px 1fr;gap:26px;margin-top:24px;align-items:stretch}
+.ls{display:grid;gap:10px}
+.ls .it{display:grid;grid-template-columns:44px 1fr 24px;gap:14px;align-items:center;text-align:left;padding:12px 16px;border-radius:16px;border:3px solid var(--ink);background:rgba(255,255,255,.55);color:var(--ink);font:inherit;cursor:pointer;transition:transform .25s var(--pop),background .25s,box-shadow .25s}
+.ls .it:hover{transform:translateX(4px)}
+.ls .it[aria-selected="true"]{background:var(--crm);box-shadow:5px 5px 0 var(--ink)}
+.ls .n{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--ink);color:#fff;font:700 17px/1 var(--s)}
+.ls .it[aria-selected="true"] .n{background:var(--or)}
+.ls strong{display:block;font:700 19px/1.15 var(--s)}.ls em{display:block;font:400 14px/1.3 var(--s);font-style:normal;opacity:.8;margin-top:2px}
+.ls .ar{font:700 20px/1 var(--s)}
+.pn{display:flex;flex-direction:column;gap:16px;padding:26px 30px}
+.pn .hl{font:700 13px/1.3 var(--s);letter-spacing:.14em;text-transform:uppercase;color:var(--or)}
+.pn h3{font:700 34px/1.05 var(--s);letter-spacing:-.03em;margin-top:6px}
+.pn .row{display:grid;grid-template-columns:210px 1fr;gap:24px;align-items:center}
+.pn .bigx{font:700 82px/.9 var(--s);letter-spacing:-.05em;color:var(--or)}
+.pn .bigx small{display:block;font:400 14px/1.3 var(--s);letter-spacing:0;color:var(--ink);margin-top:8px}
+.pn .r{display:grid;grid-template-columns:150px 1fr 60px;gap:12px;align-items:center;font:400 15px/1.2 var(--s);margin-top:8px}
+.pn .tr{height:22px;border-radius:22px;background:#ECE6DC;border:2px solid var(--ink);overflow:hidden}
+.pn .tr i{display:block;height:100%;width:var(--w);background:#9b948b;border-right:2px solid var(--ink);transform-origin:left;animation:gx .9s var(--ease) both}
+.pn .r.g .tr i{background:var(--or)}
+.pn .r b{font:700 18px/1;text-align:right}
+.pn .cap{font:400 13px/1.35 var(--s);opacity:.7;margin-top:8px}
+.pn .tx p{font:400 18px/1.45 var(--s)}
+.pn .tool{display:inline-flex;gap:10px;align-items:center;margin-top:12px;padding:8px 14px;border-radius:99px;background:var(--ink);color:#fff;font:400 14px/1.3 var(--s)}
+.pn .tool b{color:var(--yel)}
+.pn .fade{animation:rise .45s var(--ease) both}
+/* HUD */
+.hud{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));translate:-50% 0;width:min(980px,calc(100% - 20px));z-index:6;padding:8px 10px 8px 18px;display:flex;align-items:center;gap:12px;font:700 13px/1 var(--s);color:#cfc9c0;letter-spacing:.04em;background:rgba(13,13,13,.92);border-radius:99px}
+#count{font-variant-numeric:tabular-nums;color:#fff;white-space:nowrap}
+.bar{flex:1;height:6px;background:rgba(255,255,255,.15);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--yel);transform-origin:left;transform:scaleX(var(--p,0));transition:transform .8s var(--ease)}
+.hud button{background:none;border:2px solid rgba(255,255,255,.25);color:#fff;font:inherit;min-width:44px;height:44px;padding:0 14px;border-radius:99px;cursor:pointer;display:grid;place-items:center}
+.hud button:hover{border-color:var(--yel)}
+#bFull{display:flex;align-items:center;gap:8px}
+.hud button:focus-visible{outline:2px solid var(--yel);outline-offset:2px}
+@media(max-width:760px){.hint{display:none}.hud{bottom:4px;padding:3px 4px 3px 10px;gap:6px;font-size:10px}.hud button{min-width:28px;height:28px;padding:0 6px}#bFull .lbl{display:none}}
+@media(prefers-reduced-motion:reduce){.a,.w,.blk,.rail i,.stk i,.hm .c,.dz,.rocket,.rocket .beams,.y27{opacity:1!important;transform:none!important;animation:none!important}.slide.on{animation:none}.donut .fg{stroke-dashoffset:var(--off)!important;animation:none!important}.mq .c{animation:none!important}}
+
+</style>
+</head>
+<body style="background:#FFD451">
+<main class="deck" id="deck">
+<div class="stage" id="stage">
+
+<section class="slide bg-y" id="portada" data-bg="#FFD451" style="--gx:110px">
+<img class="brand" src="logos/ES_Hotmart_Logo_02_Color_Negative.svg" alt="Hotmart">
+<div class="mq" style="--mw:40%" aria-hidden="true"><div class="rot"><div class="c"><div class="t" style="background-image:url(img/i3.webp);--ar:4/5"></div><div class="t" style="background-image:url(img/i1.webp);--ar:1/1"></div><div class="t" style="background-image:url(img/i12.webp);--ar:4/5"></div><div class="t" style="background-image:url(img/i5.webp);--ar:3/4"></div><div class="t" style="background-image:url(img/i3.webp);--ar:4/5"></div><div class="t" style="background-image:url(img/i1.webp);--ar:1/1"></div><div class="t" style="background-image:url(img/i12.webp);--ar:4/5"></div><div class="t" style="background-image:url(img/i5.webp);--ar:3/4"></div></div><div class="c rev"><div class="t" style="background-image:url(img/i2.webp);--ar:3/4"></div><div class="t" style="background-image:url(img/i9.webp);--ar:4/5"></div><div class="t" style="background-image:url(img/i7.webp);--ar:1/1"></div><div class="t" style="background-image:url(img/i11.webp);--ar:4/5"></div><div class="t" style="background-image:url(img/i2.webp);--ar:3/4"></div><div class="t" style="background-image:url(img/i9.webp);--ar:4/5"></div><div class="t" style="background-image:url(img/i7.webp);--ar:1/1"></div><div class="t" style="background-image:url(img/i11.webp);--ar:4/5"></div></div><div class="c"><div class="t" style="background-image:url(img/i6.webp);--ar:4/5"></div><div class="t" style="background-image:url(img/i4.webp);--ar:1/1"></div><div class="t" style="background-image:url(img/i13.webp);--ar:3/4"></div><div class="t" style="background-image:url(img/i10.webp);--ar:4/5"></div><div class="t" style="background-image:url(img/i6.webp);--ar:4/5"></div><div class="t" style="background-image:url(img/i4.webp);--ar:1/1"></div><div class="t" style="background-image:url(img/i13.webp);--ar:3/4"></div><div class="t" style="background-image:url(img/i10.webp);--ar:4/5"></div></div></div></div>
+<svg class="dz tw" style="left:858px;top:120px;width:70px" viewBox="0 0 100 100" aria-hidden="true"><path fill="#FF4001" d="M50 0C53 35 65 47 100 50C65 53 53 65 50 100C47 65 35 53 0 50C35 47 47 35 50 0Z"/></svg>
+<img class="dz spin" style="left:30px;top:760px;width:64px" src="img/w-estrella.webp" alt="" width="494" height="501">
+<svg class="dz tw d2" style="left:900px;top:720px;width:30px" viewBox="0 0 100 100" aria-hidden="true"><path fill="#fff" d="M50 0C53 35 65 47 100 50C65 53 53 65 50 100C47 65 35 53 0 50C35 47 47 35 50 0Z"/></svg>
+<div class="body" style="position:relative;z-index:2;max-width:820px">
+<p class="ey a" style="--dl:0s">Hotmart LATAM · Reporte anual de mercado</p>
+<h1 class="split" style="font:700 124px/.95 var(--s);letter-spacing:-.04em;margin-top:30px;--dl:.2s">2026: ganó la <span class="hot">estrategia.</span></h1>
+<p class="a" style="--dl:1s;font:700 38px/1.15 var(--s);margin-top:30px;max-width:640px;letter-spacing:-.02em">Lo que vimos en Latinoamérica y <span class="hot">7 reglas para tu 2027.</span></p>
+</div>
+</section>
+
+<section class="slide bg-k" id="tesis" data-bg="#0D0D0D">
+<img class="brand" src="logos/ES_Hotmart_Logo_02_Color_Negative.svg" alt="Hotmart">
+<div class="rings" aria-hidden="true"></div>
+<img class="dz spin" style="right:24px;top:110px;width:84px" src="img/w-estrella.webp" alt="" width="494" height="501">
+<img class="dz tw" style="left:26px;top:650px;width:64px" src="img/w-destellos.webp" alt="" width="192" height="185">
+<svg class="dz tw d2" style="right:44px;top:640px;width:34px" viewBox="0 0 100 100" aria-hidden="true"><path fill="#FFD451" d="M50 0C53 35 65 47 100 50C65 53 53 65 50 100C47 65 35 53 0 50C35 47 47 35 50 0Z"/></svg>
+<div class="body" style="position:relative;z-index:2">
+<h2 class="title split" style="font-size:108px;max-width:1300px;margin-top:0;--dl:.15s">Vender más ya no fue suficiente. <span class="hot">Vender mejor, sí.</span></h2>
+<p class="lede a" style="--dl:.9s;max-width:1100px;font-size:30px;margin-top:34px">Los negocios que más crecieron no fueron los que más publicaron ni los que más invirtieron en anuncios. Fueron los que <b>ordenaron su escalera de valor, cuidaron su checkout, eligieron bien su ventana y vendieron más allá de su país.</b></p>
+</div>
+</section>
+
+<section class="slide bg-c" id="indice" data-bg="#F7F2EA">
+<img class="brand" src="logos/hotmart-dark.svg" alt="Hotmart">
+<svg class="dz tw" style="right:40px;top:120px;width:40px" viewBox="0 0 100 100" aria-hidden="true"><path fill="#FF4001" d="M50 0C53 35 65 47 100 50C65 53 53 65 50 100C47 65 35 53 0 50C35 47 47 35 50 0Z"/></svg>
+<svg class="dz tw d2" style="right:30px;top:180px;width:22px" viewBox="0 0 100 100" aria-hidden="true"><path fill="#33C1F1" d="M50 0C53 35 65 47 100 50C65 53 53 65 50 100C47 65 35 53 0 50C35 47 47 35 50 0Z"/></svg>
+<div class="body">
+<p class="ey a" style="--dl:0s">Cómo leer este reporte</p>
+<h2 class="title split" style="--dl:.1s;font-size:60px">El mercado hispano de Latinoamérica y Estados Unidos. <span class="hot">Once meses de datos.</span></h2>
+<p class="lede a" style="--dl:.8s;max-width:980px">Cuentas de Hotmart de Latinoamérica de habla hispana y del mercado hispano de Estados Unidos. Del 1 de enero al 30 de noviembre de 2026, comparado con el mismo periodo de 2025.</p>
+<nav class="toc" aria-label="Contenido">
+<a class="tc tc-o a pop" style="--dl:1.0s" href="#capitulo-1"><b>01</b><strong>Los nuevos llegaron para quedarse</strong></a>
+<a class="tc tc-l a pop" style="--dl:1.1s" href="#capitulo-2"><b>02</b><strong>El medio se quedó corto</strong></a>
+<a class="tc tc-b a pop" style="--dl:1.2s" href="#capitulo-3"><b>03</b><strong>La demanda se movió de lugar y de fecha</strong></a>
+<a class="tc tc-y a pop" style="--dl:1.3s" href="#capitulo-4"><b>04</b><strong>La primera hora</strong></a>
+<a class="tc tc-w a pop" style="--dl:1.4s" href="#capitulo-5"><b>05</b><strong>Tu mercado no es tu país</strong></a>
+<a class="tc tc-o a pop" style="--dl:1.45s" href="#bn-nichos"><b>BN</b><strong>Especial: Black November</strong></a>
+<a class="tc tc-k a pop" style="--dl:1.5s" href="#reglas"><b>✦</b><strong>Las 7 reglas para 2027</strong></a>
+<a class="tc tc-w a pop" style="--dl:1.6s" href="#anexo"><b>+</b><strong>Anexo: tu nicho en una página</strong></a>
+<a class="tc tc-y a pop" style="--dl:1.7s" href="#cierre"><b>→</b><strong>Metodología y cierre</strong></a>
+</nav>
+</div>
+</section>
+
+<section class="slide bg-o" id="capitulo-1" data-bg="#FF4001">
+<img class="brand" src="logos/ES_Hotmart_Logo_02_Color_Negative.svg" alt="Hotmart">
+<svg class="dz tw" style="left:40px;top:640px;width:46px" viewBox="0 0 100 100" aria-hidden="true"><path fill="#FFD451" d="M50 0C53 35 65 47 100 50C65 53 53 65 50 100C47 65 35 53 0 50C35 47 47 35 50 0Z"/></svg>
+<svg class="dz tw d2" style="left:76px;top:600px;width:20px" viewBox="0 0 100 100" aria-hidden="true"><path fill="#fff" d="M50 0C53 35 65 47 100 50C65 53 53 65 50 100C47 65 35 53 0 50C35 47 47 35 50 0Z"/></svg>
+<div class="body">
+<p class="ey a" style="--dl:0s"><i>01</i>Los nuevos llegaron para quedarse</p>
+<div style="display:grid;grid-template-columns:1fr 430px;gap:50px;align-items:end">
+<div>
+<h2 class="title split" style="font-size:104px;--dl:.1s">El segundo año puede valer <span class="hot">el doble.</span></h2>
+<p class="lede a" style="--dl:.7s;font-size:28px;max-width:none">Empezar no es lo difícil: lo difícil es convertir el primer año en un negocio. Quienes lo lograron hicieron un segundo producto, un mejor checkout y un mejor calendario.</p>
+</div>
+<div class="ill a pop" style="--dl:.5s"><img src="img/w-lupa-mano.webp" alt="" width="567" height="562"></div>
+</div>
+<div class="so a" style="--dl:1.2s"><span>Lo que significa para ti</span><p>Si 2026 fue tu primer año, 2027 es para construir sistema. Si ya llevas tiempo, mira a los nuevos: se mueven rápido.</p></div>
+</div>
+</section>
+
+<section class="slide bg-l" id="capitulo-2" data-bg="#B08AFB">
+<img class="brand" src="logos/hotmart-dark.svg" alt="Hotmart">
+<img class="dz spin" style="right:26px;top:120px;width:70px" src="img/w-estrella.webp" alt="" width="494" height="501">
+<div class="body">
+<p class="ey a" style="--dl:0s"><i>02</i>El medio se quedó corto</p>
+<h2 class="title split" style="--dl:.1s">Los extremos de la escalera <span class="hot">fueron los que más crecieron.</span></h2>
+<div style="display:grid;grid-template-columns:1fr 380px;gap:44px;margin-top:30px;align-items:end">
+<div>
+<div class="stairs">
+<div class="step"><div class="blk" style="--h:180px;--c:#F7F2EA;--dl:.6s"><span class="n">Entrada</span><b><span class="count" data-to="46">46</span>%</b><em>39% en 2025 · menos de US$100</em></div></div>
+<div class="step"><div class="blk" style="--h:180px;--c:#FFD451;--dl:.8s"><span class="n">Medio</span><b><span class="count" data-to="45">45</span>%</b><em>56% en 2025 · US$100 a 1,499</em></div></div>
+<div class="step"><div class="blk" style="--h:180px;--c:#FF4001;--dl:1s;color:#fff"><span class="n">Alto</span><b><span class="count" data-to="9">9</span>%</b><em style="color:#ffe2d6">5% en 2025 · US$1,500 o más</em></div></div>
+</div>
+<p class="txt a" style="--dl:1.6s;margin-top:16px">Facturación por rango de ticket, 2026. El de entrada trae volumen, el premium trae margen y el de en medio perdió espacio.</p>
+</div>
+<div class="cd a pop" style="--dl:1.3s;background:#FFD451">
+<p class="lb">Escalera completa</p>
+<p class="big"><span class="count" data-to="4">4</span>x</p>
+<p class="txt" style="font-size:22px;color:#111">facturan en promedio quienes tienen producto de entrada, medio y alto.</p>
+</div>
+</div>
+<div class="so a" style="--dl:1.9s;margin-top:26px"><span>Lo que significa para ti</span><p>La pregunta para 2027 no es «¿cuánto cobro?», sino «¿qué le vendo después a quien ya me compró?».</p></div>
+</div>
+</section>
+
+<section class="slide bg-b" id="capitulo-3" data-bg="#33C1F1">
+<img class="brand" src="logos/hotmart-dark.svg" alt="Hotmart">
+<svg class="dz tw" style="right:44px;top:130px;width:40px" viewBox="0 0 100 100" aria-hidden="true"><path fill="#FFD451" d="M50 0C53 35 65 47 100 50C65 53 53 65 50 100C47 65 35 53 0 50C35 47 47 35 50 0Z"/></svg>
+<svg class="dz tw d2" style="right:34px;top:190px;width:20px" viewBox="0 0 100 100" aria-hidden="true"><path fill="#fff" d="M50 0C53 35 65 47 100 50C65 53 53 65 50 100C47 65 35 53 0 50C35 47 47 35 50 0Z"/></svg>
+<div class="body">
+<p class="ey a" style="--dl:0s"><i>03</i>La demanda se movió de lugar y de fecha</p>
+<h2 class="title split" style="--dl:.1s;font-size:58px">Salud se disparó. Y todos lanzaron <span class="hot">en las mismas semanas.</span></h2>
+<div style="display:grid;grid-template-columns:470px 1fr;gap:24px;margin-top:26px">
+<div class="cd a" style="--dl:.4s;display:grid;gap:12px;align-content:start;padding:22px 24px" id="growth"></div>
+<div class="cd a" style="--dl:.6s;padding:22px 24px">
+<p class="lb" style="margin-bottom:4px">Calendario de lanzamientos · promedio de 2024 y 2025</p>
+<p class="txt" style="font-size:15px;margin-bottom:12px">Cómo se repartieron los lanzamientos de cada nicho a lo largo del año en los dos años anteriores.</p>
+<div class="hm" id="hm" role="img" aria-label="Calendario de lanzamientos por nicho y mes, promedio de 2024 y 2025"></div>
+<div class="lg"><span style="--c:#FF4001">Mes pico</span><span style="--c:#FF9466">Alto</span><span style="--c:#FFD0BA">Sobre el promedio</span><span style="--c:#ECE6DC">Mes con menos lanzamientos</span></div>
+</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px">
+<div class="chip a pop" style="--dl:1.6s"><b style="font-size:28px;line-height:1.15">Más creadores lanzaron</b><span>los lanzamientos ganaron peso en la facturación de 2026</span></div>
+<div class="chip a pop" style="--dl:1.7s"><b>Nov</b><span>fuerte en casi todos los nichos · diciembre, el más bajo</span></div>
+<div class="chip a pop" style="--dl:1.8s;background:#FF4001;color:#fff"><b style="font-size:26px;line-height:1.2">Lanzar en el pico es una apuesta</b><span style="color:#ffe2d6">ahí sube el costo por lead y por clic</span></div>
+</div>
+</div>
+</section>
+
+<section class="slide bg-y" id="capitulo-4" data-bg="#FFD451">
+<img class="brand" src="logos/hotmart-dark.svg" alt="Hotmart">
+<img class="dz spin" style="right:28px;top:120px;width:76px" src="img/w-estrella.webp" alt="" width="494" height="501">
+<img class="dz tw" style="left:24px;top:620px;width:70px" src="img/w-chispas1.webp" alt="" width="243" height="228">
+<div class="body">
+<p class="ey a" style="--dl:0s"><i>04</i>La primera hora</p>
+<h2 class="title split" style="--dl:.1s">La decisión de compra se toma rápido. <span class="hot">Más rápido de lo que crees.</span></h2>
+<div style="display:flex;gap:56px;align-items:center;margin-top:30px">
+<div class="donut a pop" style="--dl:.4s"><svg viewBox="0 0 440 440" aria-hidden="true"><circle class="bg" cx="220" cy="220" r="196"/><circle class="fg" cx="220" cy="220" r="196" style="--off:222"/></svg><div class="c"><b><span class="count" data-to="82">82</span>%</b><span>compra en menos de 1 hora desde el primer contacto</span></div></div>
+<div style="flex:1;display:grid;grid-template-columns:1fr 1fr;gap:22px">
+<div class="cd a pop" style="--dl:1s"><p class="big" style="font-size:96px"><span class="count" data-to="90">90</span>%</p><p class="lb" style="margin-top:12px">en las primeras 24 horas</p></div>
+<div class="cd a pop" style="--dl:1.15s;background:#B08AFB"><p class="big" style="font-size:96px"><span class="count" data-to="96">96</span>%</p><p class="lb" style="margin-top:12px">en los primeros 7 días</p></div>
+</div>
+</div>
+<div class="so a" style="--dl:2s;margin-top:30px"><span>Lo que significa para ti</span><p>Antes de pagar más tráfico, aprovecha el que ya llega. Si tu seguimiento empieza al día siguiente, llegas tarde para 8 de cada 10.</p></div>
+</div>
+</section>
+
+<section class="slide bg-c" id="capitulo-5" data-bg="#F7F2EA">
+<img class="brand" src="logos/hotmart-dark.svg" alt="Hotmart">
+<svg class="dz tw" style="right:40px;top:130px;width:44px" viewBox="0 0 100 100" aria-hidden="true"><path fill="#FF4001" d="M50 0C53 35 65 47 100 50C65 53 53 65 50 100C47 65 35 53 0 50C35 47 47 35 50 0Z"/></svg>
+<svg class="dz tw d2" style="right:30px;top:194px;width:24px" viewBox="0 0 100 100" aria-hidden="true"><path fill="#B08AFB" d="M50 0C53 35 65 47 100 50C65 53 53 65 50 100C47 65 35 53 0 50C35 47 47 35 50 0Z"/></svg>
+<div class="body">
+<p class="ey a" style="--dl:0s"><i>05</i>Tu mercado no es tu país</p>
+<h2 class="title split" style="--dl:.1s">7 de cada 10 dólares <span class="hot">cruzaron una frontera.</span></h2>
+<div style="display:flex;gap:56px;align-items:center;margin-top:26px">
+<div class="donut a pop" style="--dl:.4s;width:320px;height:320px"><svg viewBox="0 0 440 440" aria-hidden="true"><circle class="bg" cx="220" cy="220" r="196"/><circle class="fg" cx="220" cy="220" r="196" style="--off:357"/></svg><div class="c"><b style="font-size:84px"><span class="count" data-to="71">71</span>%</b><span>de compradores de otro país</span></div></div>
+<div class="a" style="flex:1;display:grid;gap:14px;--dl:.9s">
+<p class="lb">Dónde están los compradores · % de la facturación 2026</p>
+<div class="stk">
+<i style="--w:22%;--c:#FF4001;color:#fff;--dl:1s">México 22%</i><i style="--w:21%;--c:#33C1F1;--dl:1.1s">EE. UU. 21%</i><i style="--w:20%;--c:#FFD451;--dl:1.2s">Colombia 20%</i><i style="--w:5%;--c:#B08AFB;--dl:1.3s">5</i><i style="--w:5%;--c:#CDB6FF;--dl:1.35s">5</i><i style="--w:5%;--c:#9EE3FA;--dl:1.4s">5</i><i style="--w:4%;--c:#FFE59A;--dl:1.45s">4</i><i style="--w:3%;--c:#FFB08F;--dl:1.5s">3</i><i style="--w:16%;--c:#111;color:#fff;--dl:1.55s">Otros 16%</i>
+</div>
+<div class="lg" style="margin-top:2px"><span style="--c:#B08AFB">Perú 5%</span><span style="--c:#CDB6FF">Chile 5%</span><span style="--c:#9EE3FA">Argentina 5%</span><span style="--c:#FFE59A">España 4%</span><span style="--c:#FFB08F">Ecuador 3%</span></div>
+<p class="txt" style="margin-top:10px">Compradores de más de <b>200 países</b>. Estados Unidos ya pesa casi lo mismo que México como mercado comprador.</p>
+</div>
+</div>
+<div class="so a" style="--dl:1.9s;margin-top:34px"><span>Lo que significa para ti</span><p>Si tu oferta habla solo a tu país, con tus precios y tus medios de pago, le cierras la puerta a la mayoría de tus posibles compradores.</p></div>
+</div>
+</section>
+
+<section class="slide bg-k" id="bn-nichos" data-bg="#0D0D0D" data-warp="2.2">
+<img class="brand" src="logos/ES_Hotmart_Logo_02_Color_Negative.svg" alt="Hotmart">
+<div class="rings" aria-hidden="true"></div>
+<svg class="dz tw" style="right:40px;top:120px;width:46px" viewBox="0 0 100 100" aria-hidden="true"><path fill="#FF4001" d="M50 0C53 35 65 47 100 50C65 53 53 65 50 100C47 65 35 53 0 50C35 47 47 35 50 0Z"/></svg>
+<svg class="dz tw d2" style="right:30px;top:186px;width:22px" viewBox="0 0 100 100" aria-hidden="true"><path fill="#FFD451" d="M50 0C53 35 65 47 100 50C65 53 53 65 50 100C47 65 35 53 0 50C35 47 47 35 50 0Z"/></svg>
+<div class="body">
+<p class="ey a"><i>BN</i>Especial · Black November · 5 oct – 6 dic</p>
+<h2 class="title split" style="--dl:.1s;font-size:76px">Black November: los 5 nichos <span class="hot">que más crecieron.</span></h2>
+<div class="bnl cd a" style="--dl:.4s">
+<div class="bnr a" style="--dl:0.50s"><span class="rk">1</span><span class="nm">Software</span><div class="bt"><i style="--w:100%;--c:#FF4001;--dl:0.80s"></i></div><b>+<span class="count" data-to="66">66</span>%</b></div>
+<div class="bnr a" style="--dl:0.62s"><span class="rk">2</span><span class="nm">Animales y Plantas</span><div class="bt"><i style="--w:83%;--c:#FF6A33;--dl:0.92s"></i></div><b>+<span class="count" data-to="55">55</span>%</b></div>
+<div class="bnr a" style="--dl:0.74s"><span class="rk">3</span><span class="nm">Salud y Deportes<em>El más grande que crece</em></span><div class="bt"><i style="--w:70%;--c:#FF9466;--dl:1.04s"></i></div><b>+<span class="count" data-to="46">46</span>%</b></div>
+<div class="bnr a" style="--dl:0.86s"><span class="rk">4</span><span class="nm">Internet</span><div class="bt"><i style="--w:62%;--c:#FFB08F;--dl:1.16s"></i></div><b>+<span class="count" data-to="41">41</span>%</b></div>
+<div class="bnr a" style="--dl:0.98s"><span class="rk">5</span><span class="nm">Tecnología de la Información</span><div class="bt"><i style="--w:59%;--c:#FFD0BA;--dl:1.28s"></i></div><b>+<span class="count" data-to="39">39</span>%</b></div>
+</div>
+<p class="note a" style="--dl:1.6s">Crecimiento de la facturación en la Black November 2026 (5 de octubre al 6 de diciembre) frente al mismo período de 2025.</p>
+</div>
+</section>
+<section class="slide bg-c" id="bn-atraer" data-bg="#F7F2EA">
+<img class="brand" src="logos/hotmart-dark.svg" alt="Hotmart">
+<svg class="dz tw" style="right:40px;top:120px;width:40px" viewBox="0 0 100 100" aria-hidden="true"><path fill="#FF4001" d="M50 0C53 35 65 47 100 50C65 53 53 65 50 100C47 65 35 53 0 50C35 47 47 35 50 0Z"/></svg>
+<div class="body">
+<p class="ey a"><i>BN</i>Black November · Atraer y fidelizar</p>
+<h2 class="title split" style="--dl:.1s;font-size:62px">En la Black, quien ya te compró <span class="hot">compra más.</span></h2>
+<div class="bnf">
+<div class="a" style="--dl:.5s;display:flex;flex-direction:column;justify-content:center">
+<p class="lede" style="margin-top:0;max-width:none;font-size:23px">Quien ya te había comprado <b>pesó casi 1.4 veces más</b> en la facturación que el resto del año, y lo que facturó <b>creció 8% frente a 2025</b>.</p>
+<div class="sb"><span>Resto del año</span><div class="stk"><i style="--w:18%;--c:#FF4001;color:#fff;--dl:.9s">18%</i><i style="--w:82%;--c:#fff;--dl:1s">Cliente nuevo 82%</i></div></div>
+<div class="sb"><span><b>Black November</b></span><div class="stk"><i style="--w:25%;--c:#FF4001;color:#fff;--dl:1.1s">25%</i><i style="--w:75%;--c:#FFD451;--dl:1.2s">Cliente nuevo 75%</i></div></div>
+<p class="note" style="margin-top:14px">Barras: % de la facturación de clientes que vuelven (ya le habían comprado antes al mismo creador; sin cobros recurrentes). Black November: 5 de octubre al 6 de diciembre de 2026 vs. el mismo período de 2025. Resto del año: 1 de enero al 4 de octubre de 2026.</p>
+</div>
+<div class="cd a pop" style="--dl:.9s;background:#B08AFB">
+<p class="lb">Ticket promedio en la Black</p>
+<div class="bags" role="img" aria-label="El cliente que vuelve gasta 2.3 veces lo que gasta un cliente nuevo">
+<div class="bag"><b>1x</b><div class="col" style="--h:64px;--dl:1.2s"></div><span>Cliente nuevo</span></div>
+<div class="bag or"><b><span class="count" data-to="2.3" data-dec="1">2.3</span>x</b><div class="col" style="--h:148px;--dl:1.4s"></div><span>Cliente que vuelve</span></div>
+</div>
+<div class="up"><b>+12%</b><span>sube el ticket de quien vuelve en la temporada frente al resto del año</span></div>
+</div>
+</div>
+<div class="so a" style="--dl:1.7s;margin-top:24px"><span>Lo que significa para ti</span><p>Tu base es tu mejor campaña. <b>Order Bump, Upsell 1-Click y ofertas exclusivas para clientes</b> convierten la Black en recompra, y la recompra en relación de largo plazo.</p></div>
+</div>
+</section>
+<section class="slide bg-b" id="bn-aprendizajes" data-bg="#33C1F1">
+<img class="brand" src="logos/hotmart-dark.svg" alt="Hotmart">
+<svg class="dz tw" style="right:40px;top:120px;width:40px" viewBox="0 0 100 100" aria-hidden="true"><path fill="#FFD451" d="M50 0C53 35 65 47 100 50C65 53 53 65 50 100C47 65 35 53 0 50C35 47 47 35 50 0Z"/></svg>
+<svg class="dz tw d2" style="right:30px;top:178px;width:20px" viewBox="0 0 100 100" aria-hidden="true"><path fill="#fff" d="M50 0C53 35 65 47 100 50C65 53 53 65 50 100C47 65 35 53 0 50C35 47 47 35 50 0Z"/></svg>
+<div class="body">
+<p class="ey a"><i>BN</i>Black November · Aprendizajes · toca cada uno</p>
+<h2 class="title split" style="--dl:.1s;font-size:62px">5 aprendizajes de quienes <span class="hot">crecieron en la Black.</span></h2>
+<div class="ap">
+<div class="ls a" style="--dl:.5s" role="tablist" aria-label="Aprendizajes" id="apList"></div>
+<div class="pn cd a" style="--dl:.7s" role="tabpanel" id="apPanel" aria-live="polite"></div>
+</div>
+<p class="note a" style="--dl:1s;margin-top:14px">Comparamos a los creadores que crecieron más de 20% frente a su Black de 2025 con quienes retrocedieron más de 20%. Black November: 5 de octubre al 6 de diciembre de 2026 vs. el mismo período de 2025. Cuentas de Latinoamérica de habla hispana y del mercado hispano de Estados Unidos. Datos agregados y anonimizados; no garantizan resultados futuros.</p>
+</div>
+</section>
+<section class="slide bg-k" id="reglas" data-bg="#0D0D0D" data-warp="2.2">
+<img class="brand" src="logos/ES_Hotmart_Logo_02_Color_Negative.svg" alt="Hotmart">
+<div class="rings" aria-hidden="true"></div>
+<svg class="dz tw" style="left:40px;top:640px;width:40px" viewBox="0 0 100 100" aria-hidden="true"><path fill="#FFD451" d="M50 0C53 35 65 47 100 50C65 53 53 65 50 100C47 65 35 53 0 50C35 47 47 35 50 0Z"/></svg>
+<svg class="dz tw d2" style="left:84px;top:610px;width:20px" viewBox="0 0 100 100" aria-hidden="true"><path fill="#33C1F1" d="M50 0C53 35 65 47 100 50C65 53 53 65 50 100C47 65 35 53 0 50C35 47 47 35 50 0Z"/></svg>
+<div class="rocket a" style="--dl:.3s" aria-hidden="true"><div class="beams"><i></i><i></i><i></i></div><img src="img/w-cohete-solo.webp" alt="" width="344" height="453"></div>
+<div class="body" style="max-width:900px;position:relative;z-index:2">
+<p class="ey a" style="--dl:0s">Para tu 2027</p>
+<h2 class="split" style="font:700 150px/.92 var(--s);letter-spacing:-.045em;margin-top:26px;--dl:.2s">7 reglas para <span class="hot">2027.</span></h2>
+<p class="lede a" style="--dl:1.1s;max-width:720px">No son una receta. Son lo que los datos de 2026 dejaron claro. Cada una trae el dato que la respalda, qué hacer esta semana y qué número vigilar.</p>
+</div>
+</section>
+
+<section class="slide bg-y" id="regla-1" data-bg="#FFD451">
+<img class="brand" src="logos/hotmart-dark.svg" alt="Hotmart">
+<svg class="dz tw" style="right:40px;top:130px;width:38px" viewBox="0 0 100 100" aria-hidden="true"><path fill="#fff" d="M50 0C53 35 65 47 100 50C65 53 53 65 50 100C47 65 35 53 0 50C35 47 47 35 50 0Z"/></svg>
+<svg class="dz tw d2" style="right:30px;top:186px;width:18px" viewBox="0 0 100 100" aria-hidden="true"><path fill="#111" d="M50 0C53 35 65 47 100 50C65 53 53 65 50 100C47 65 35 53 0 50C35 47 47 35 50 0Z"/></svg>
+<div class="body">
+<div style="display:flex;gap:40px;align-items:center"><p class="rn a pop" style="--dl:.1s;--nc:#FF4001">01</p><div><p class="ey a" style="--dl:.3s">Regla 01</p><h2 class="title split" style="font-size:72px;--dl:.4s;margin-top:16px">Mide por mes, <span class="hot">no por año.</span></h2></div></div>
+<div class="row3">
+<div class="cd a" style="--dl:1s"><h3>Por qué</h3><p>Cada nicho tiene meses que concentran el doble de demanda que otros, y diciembre es el más bajo en casi todos. Un cierre anual junta todo en un número y te avisa tarde.</p></div>
+<div class="cd a" style="--dl:1.15s"><h3>Esta semana</h3><p>Arma una tabla con tu facturación de cada mes de 2026 contra el mismo mes de 2025. Marca dónde cambió la tendencia.</p></div>
+<div class="cd a" style="--dl:1.3s"><h3>Qué vigilar</h3><p>Variación contra el mismo mes del año anterior. Si dos meses seguidos caen, ajusta oferta, precio o inversión: no esperes al cierre.</p></div>
+</div>
+<div class="vz a" style="--dl:1.6s"><span class="av"><img src="img/v-viny.webp" alt="Viny Loureiro" width="74" height="74"></span><div><q>Va a funcionar hasta que deje de funcionar. Y cuando deje de funcionar, ya es tarde para construir lo otro.</q><cite><em>Viny Loureiro</em> · fundador de Dynamis · Evento Titanium y NOVA 30</cite></div></div>
+</div>
+</section>
+
+<section class="slide bg-l" id="regla-2" data-bg="#B08AFB">
+<img class="brand" src="logos/hotmart-dark.svg" alt="Hotmart">
+<svg class="dz tw" style="right:40px;top:130px;width:38px" viewBox="0 0 100 100" aria-hidden="true"><path fill="#fff" d="M50 0C53 35 65 47 100 50C65 53 53 65 50 100C47 65 35 53 0 50C35 47 47 35 50 0Z"/></svg>
+<svg class="dz tw d2" style="right:30px;top:186px;width:18px" viewBox="0 0 100 100" aria-hidden="true"><path fill="#111" d="M50 0C53 35 65 47 100 50C65 53 53 65 50 100C47 65 35 53 0 50C35 47 47 35 50 0Z"/></svg>
+<div class="body">
+<div style="display:flex;gap:40px;align-items:center"><p class="rn a pop" style="--dl:.1s;--nc:#FFD451">02</p><div><p class="ey a" style="--dl:.3s">Regla 02</p><h2 class="title split" style="font-size:72px;--dl:.4s;margin-top:16px">Arma tu escalera <span class="hot">de precios.</span></h2></div></div>
+<div class="row3">
+<div class="cd a" style="--dl:1s"><h3>Por qué</h3><p>Los productos de menos de US$100 pasaron de 39% a 46% de la facturación y los de US$1,500 o más, de 5% a 9%. Los de precio intermedio bajaron de 56% a 45%. Quien vende en los tres rangos factura 4 veces más.</p></div>
+<div class="cd a" style="--dl:1.15s"><h3>Esta semana</h3><p>Dibuja tu escalera. ¿Tienes una entrada de menos de US$100? ¿Algo premium para quien ya te compró? Si falta un escalón, ese es tu proyecto del primer trimestre.</p></div>
+<div class="cd a" style="--dl:1.3s"><h3>Qué vigilar</h3><p>Porcentaje de compradores que hacen una segunda compra contigo.</p></div>
+</div>
+<div class="vz a" style="--dl:1.6s"><span class="av"><img src="img/v-tania.webp" alt="Tania Karam" width="74" height="74"></span><div><q>El precio nunca es problema para quien sabe ver el valor de lo que tú haces.</q><cite><em>Tania Karam</em> · fundadora de Creciendo en Conciencia · Hotmart Cast</cite></div></div>
+</div>
+</section>
+
+<section class="slide bg-b" id="regla-3" data-bg="#33C1F1">
+<img class="brand" src="logos/hotmart-dark.svg" alt="Hotmart">
+<svg class="dz tw" style="right:40px;top:130px;width:38px" viewBox="0 0 100 100" aria-hidden="true"><path fill="#fff" d="M50 0C53 35 65 47 100 50C65 53 53 65 50 100C47 65 35 53 0 50C35 47 47 35 50 0Z"/></svg>
+<svg class="dz tw d2" style="right:30px;top:186px;width:18px" viewBox="0 0 100 100" aria-hidden="true"><path fill="#111" d="M50 0C53 35 65 47 100 50C65 53 53 65 50 100C47 65 35 53 0 50C35 47 47 35 50 0Z"/></svg>
+<div class="body">
+<div style="display:flex;gap:40px;align-items:center"><p class="rn a pop" style="--dl:.1s;--nc:#FFD451">03</p><div><p class="ey a" style="--dl:.3s">Regla 03</p><h2 class="title split" style="font-size:72px;--dl:.4s;margin-top:16px">Tu checkout es <span class="hot">tu nuevo tráfico.</span></h2></div></div>
+<div class="row3">
+<div class="cd a" style="--dl:1s"><h3>Por qué</h3><p>Las visitas al checkout crecieron 45% y el Exit Pop-up triplicó su peso en la facturación. Un punto de conversión vale más que subir el presupuesto en anuncios.</p></div>
+<div class="cd a" style="--dl:1.15s"><h3>Esta semana</h3><p>Revisa tu checkout como si fueras el comprador. Activa Exit Pop-up, Order Bump, Upsell 1-Click y Cuotas Inteligentes.</p></div>
+<div class="cd a" style="--dl:1.3s"><h3>Qué vigilar</h3><p>Conversión del checkout: compras entre sesiones.</p></div>
+</div>
+<div class="vz a" style="--dl:1.6s"><span class="av"><img src="img/v-alejandro.webp" alt="Alejandro Sánchez" width="74" height="74"></span><div><q>Casi nadie tiene conectado Hotmart a WhatsApp, y ahí es donde se escapan las ventas.</q><cite><em>Alejandro Sánchez</em> · fundador de Funnel Chat · Evento Titanium y NOVA 30</cite></div></div>
+</div>
+</section>
+
+<section class="slide bg-o" id="regla-4" data-bg="#FF4001">
+<img class="brand" src="logos/ES_Hotmart_Logo_02_Color_Negative.svg" alt="Hotmart">
+<svg class="dz tw" style="right:40px;top:130px;width:38px" viewBox="0 0 100 100" aria-hidden="true"><path fill="#fff" d="M50 0C53 35 65 47 100 50C65 53 53 65 50 100C47 65 35 53 0 50C35 47 47 35 50 0Z"/></svg>
+<svg class="dz tw d2" style="right:30px;top:186px;width:18px" viewBox="0 0 100 100" aria-hidden="true"><path fill="#111" d="M50 0C53 35 65 47 100 50C65 53 53 65 50 100C47 65 35 53 0 50C35 47 47 35 50 0Z"/></svg>
+<div class="body">
+<div style="display:flex;gap:40px;align-items:center"><p class="rn a pop" style="--dl:.1s;--nc:#FFD451">04</p><div><p class="ey a" style="--dl:.3s">Regla 04</p><h2 class="title split" style="font-size:72px;--dl:.4s;margin-top:16px">Gana en <span class="hot">la primera hora.</span></h2></div></div>
+<div class="row3">
+<div class="cd a" style="--dl:1s"><h3>Por qué</h3><p>82% de las compras ocurre en menos de 1 hora desde el primer contacto. A los 7 días ya compró el 96%.</p></div>
+<div class="cd a" style="--dl:1.15s"><h3>Esta semana</h3><p>Revisa qué recibe alguien en la primera hora tras dejar sus datos o visitar tu checkout. Si es «nada», empieza ahí: mensaje inmediato, recuperación de carrito y una razón para decidir hoy.</p></div>
+<div class="cd a" style="--dl:1.3s"><h3>Qué vigilar</h3><p>Tiempo entre el primer contacto y la compra, y la tasa de recuperación de carritos.</p></div>
+</div>
+<div class="vz a" style="--dl:1.6s"><span class="av"><img src="img/v-julio.webp" alt="Julio Iero" width="74" height="74"></span><div><q>Son mensajes de WhatsApp bien construidos que hacen que el cliente te diga en menos de 24 horas: se me había olvidado, aquí está el pago.</q><cite><em>Julio Iero</em> · creador y empresario digital · Hotmart Cast</cite></div></div>
+</div>
+</section>
+
+<section class="slide bg-c" id="regla-5" data-bg="#F7F2EA">
+<img class="brand" src="logos/hotmart-dark.svg" alt="Hotmart">
+<svg class="dz tw" style="right:40px;top:130px;width:38px" viewBox="0 0 100 100" aria-hidden="true"><path fill="#FF4001" d="M50 0C53 35 65 47 100 50C65 53 53 65 50 100C47 65 35 53 0 50C35 47 47 35 50 0Z"/></svg>
+<svg class="dz tw d2" style="right:30px;top:186px;width:18px" viewBox="0 0 100 100" aria-hidden="true"><path fill="#111" d="M50 0C53 35 65 47 100 50C65 53 53 65 50 100C47 65 35 53 0 50C35 47 47 35 50 0Z"/></svg>
+<div class="body">
+<div style="display:flex;gap:40px;align-items:center"><p class="rn a pop" style="--dl:.1s;--nc:#33C1F1">05</p><div><p class="ey a" style="--dl:.3s">Regla 05</p><h2 class="title split" style="font-size:64px;--dl:.4s;margin-top:16px">Lanza cuando todos lanzan, <span class="hot">o justo cuando no.</span></h2></div></div>
+<div class="row3">
+<div class="cd a" style="--dl:1s"><h3>Por qué</h3><p>Cada vez más creadores lanzan, y el calendario pesa más. Cada nicho tiene sus meses, sus días del mes y su día de la semana. Pero en los picos sube el costo por lead.</p></div>
+<div class="cd a" style="--dl:1.15s"><h3>Esta semana</h3><p>Busca tu nicho en el anexo y marca tus meses pico. Decide: ¿compites en el pico con más presupuesto o lanzas en un mes medio con leads más baratos? Lo que no sirve es decidir por inercia.</p></div>
+<div class="cd a" style="--dl:1.3s"><h3>Qué vigilar</h3><p>Costo por lead y conversión de cada lanzamiento según el mes.</p></div>
+</div>
+<div class="vz a" style="--dl:1.6s"><span class="av"><img src="img/v-alberto.webp" alt="Alberto Navarro" width="74" height="74"></span><div><q>En noviembre y diciembre todas las compañías gastan sus presupuestos. Es común que el CPM suba y tienes que ser consciente de esto.</q><cite><em>Alberto Navarro</em> · estratega y consultor de marketing · Hotmart Cast</cite></div></div>
+</div>
+</section>
+
+<section class="slide bg-l" id="regla-6" data-bg="#B08AFB">
+<img class="brand" src="logos/hotmart-dark.svg" alt="Hotmart">
+<svg class="dz tw" style="right:40px;top:130px;width:38px" viewBox="0 0 100 100" aria-hidden="true"><path fill="#fff" d="M50 0C53 35 65 47 100 50C65 53 53 65 50 100C47 65 35 53 0 50C35 47 47 35 50 0Z"/></svg>
+<svg class="dz tw d2" style="right:30px;top:186px;width:18px" viewBox="0 0 100 100" aria-hidden="true"><path fill="#111" d="M50 0C53 35 65 47 100 50C65 53 53 65 50 100C47 65 35 53 0 50C35 47 47 35 50 0Z"/></svg>
+<div class="body">
+<div style="display:flex;gap:40px;align-items:center"><p class="rn a pop" style="--dl:.1s;--nc:#FFD451">06</p><div><p class="ey a" style="--dl:.3s">Regla 06</p><h2 class="title split" style="font-size:72px;--dl:.4s;margin-top:16px">Vende fuera de tu país <span class="hot">desde el día 1.</span></h2></div></div>
+<div class="row3">
+<div class="cd a" style="--dl:1s"><h3>Por qué</h3><p>71% de la facturación vino de compradores de otro país. Estados Unidos ya es 21% del mercado comprador, casi igual que México.</p></div>
+<div class="cd a" style="--dl:1.15s"><h3>Esta semana</h3><p>Mira de qué países vienen tus compradores hoy. Ajusta precios locales, medios de pago y ejemplos para tus dos mercados más grandes fuera de tu país.</p></div>
+<div class="cd a" style="--dl:1.3s"><h3>Qué vigilar</h3><p>Porcentaje de tu facturación que viene de fuera de tu país, y la conversión por país.</p></div>
+</div>
+<div class="vz a" style="--dl:1.6s"><span class="av"><span class="ini">MD</span></span><div><q>Pudimos internacionalizarnos en mercados como Latinoamérica gracias al checkout de Hotmart y sus medios de pago locales.</q><cite><em>Martín Dancausa</em> · experto en lanzamientos · Hotmart Cast</cite></div></div>
+</div>
+</section>
+
+<section class="slide bg-y" id="regla-7" data-bg="#FFD451">
+<img class="brand" src="logos/hotmart-dark.svg" alt="Hotmart">
+<svg class="dz tw" style="right:40px;top:130px;width:38px" viewBox="0 0 100 100" aria-hidden="true"><path fill="#fff" d="M50 0C53 35 65 47 100 50C65 53 53 65 50 100C47 65 35 53 0 50C35 47 47 35 50 0Z"/></svg>
+<svg class="dz tw d2" style="right:30px;top:186px;width:18px" viewBox="0 0 100 100" aria-hidden="true"><path fill="#111" d="M50 0C53 35 65 47 100 50C65 53 53 65 50 100C47 65 35 53 0 50C35 47 47 35 50 0Z"/></svg>
+<div class="body">
+<div style="display:flex;gap:40px;align-items:center"><p class="rn a pop" style="--dl:.1s;--nc:#FF4001">07</p><div><p class="ey a" style="--dl:.3s">Regla 07</p><h2 class="title split" style="font-size:72px;--dl:.4s;margin-top:16px">El reembolso empieza <span class="hot">en el anuncio.</span></h2></div></div>
+<div class="row3">
+<div class="cd a" style="--dl:1s"><h3>Por qué</h3><p>Cada reembolso es una venta que ya pagaste en tráfico y que no te quedó. Se decide cuando el alumno compara lo que le prometiste con lo que recibe.</p></div>
+<div class="cd a" style="--dl:1.15s"><h3>Esta semana</h3><p>Lee tu anuncio, tu página de ventas y la primera clase uno tras otro. ¿Prometen lo mismo? Diseña una bienvenida para los primeros 7 días.</p></div>
+<div class="cd a" style="--dl:1.3s"><h3>Qué vigilar</h3><p>Tasa de reembolso, y en qué día después de la compra ocurren.</p></div>
+</div>
+<div class="vz a" style="--dl:1.6s"><span class="av"><img src="img/v-oso.webp" alt="Oso Trava" width="74" height="74"></span><div><q>Tienes que prometer menos de lo que puedes entregar y entregar más de lo que prometes. Siempre.</q><cite><em>Oso Trava</em> · fundador de Cracks · Hotmart Cast</cite></div></div>
+</div>
+</section>
+
+<section class="slide bg-c" id="anexo" data-bg="#F7F2EA">
+<img class="brand" src="logos/hotmart-dark.svg" alt="Hotmart">
+<svg class="dz tw" style="right:40px;top:120px;width:36px" viewBox="0 0 100 100" aria-hidden="true"><path fill="#FF4001" d="M50 0C53 35 65 47 100 50C65 53 53 65 50 100C47 65 35 53 0 50C35 47 47 35 50 0Z"/></svg>
+<div class="body">
+<p class="ey a" style="--dl:0s"><i>+</i>Anexo · Tu nicho en una página</p>
+<h2 class="title split" style="font-size:48px;--dl:.1s;margin-top:16px">Encuentra tu nicho y <span class="hot">marca tu calendario 2027.</span></h2>
+<div class="cd a" style="--dl:.6s;margin-top:22px;padding:8px 22px 4px">
+<table class="tb">
+<thead><tr><th>Nicho</th><th>Meses pico</th><th>Días del mes</th><th>Día de la semana</th><th>Regla clave</th></tr></thead>
+<tbody>
+<tr><td>Salud y Deportes</td><td>Oct · Ago · Dic–Ene</td><td>Del 8 al 21 (56%)</td><td>Lunes y jueves</td><td>05 · Tu ventana</td></tr>
+<tr><td>Educación</td><td>Ago · Jul · Nov</td><td>Distribuido</td><td>Jueves a sábado</td><td>02 · Escalera</td></tr>
+<tr><td>Finanzas y Negocios</td><td>Nov · Oct · Feb</td><td>Del 22 a fin de mes (55%)</td><td>Domingo (34%)</td><td>04 · Primera hora</td></tr>
+<tr><td>Espiritualidad</td><td>Abr · Mar · Feb</td><td>Del 8 al 21 (56%)</td><td>Viernes, distribuido</td><td>06 · Fuera de tu país</td></tr>
+<tr><td>Carrera y Desarrollo</td><td>Nov · Oct · Ene</td><td>Del 1 al 14 (50%)</td><td>Viernes (24%)</td><td>02 · Escalera</td></tr>
+<tr><td>Marketing y Ventas</td><td>Oct · Feb · Nov</td><td>Del 1 al 14 (54%)</td><td>Viernes (23%)</td><td>03 · Checkout</td></tr>
+</tbody>
+</table>
+</div>
+<div class="qs">
+<div class="q a pop" style="--dl:1s;background:#33C1F1"><b>Q1 · ene–mar</b><p>Arranque fuerte en Espiritualidad, Salud, Finanzas y Marketing. Prepara audiencia en diciembre.</p></div>
+<div class="q a pop" style="--dl:1.1s;background:#B08AFB"><b>Q2 · abr–jun</b><p>Menos lanzamientos. Ajusta evergreen, escalera y checkout.</p></div>
+<div class="q a pop" style="--dl:1.2s;background:#FFD451"><b>Q3 · jul–sep</b><p>Educación en julio y agosto, Salud en agosto. Construye listas para el Q4.</p></div>
+<div class="q a pop" style="--dl:1.3s;background:#FF4001;color:#fff"><b>Q4 · oct–dic</b><p>Octubre y noviembre concentran lanzamientos. Black November y recompra en diciembre.</p></div>
+</div>
+</div>
+</section>
+
+<section class="slide bg-y" id="cierre" data-bg="#FFD451" data-warp="2.2" style="--gx:110px">
+<img class="brand" src="logos/hotmart-dark.svg" alt="Hotmart">
+<svg class="dz tw" style="right:40px;top:120px;width:40px" viewBox="0 0 100 100" aria-hidden="true"><path fill="#FF4001" d="M50 0C53 35 65 47 100 50C65 53 53 65 50 100C47 65 35 53 0 50C35 47 47 35 50 0Z"/></svg>
+<svg class="dz tw d2" style="right:34px;top:178px;width:20px" viewBox="0 0 100 100" aria-hidden="true"><path fill="#fff" d="M50 0C53 35 65 47 100 50C65 53 53 65 50 100C47 65 35 53 0 50C35 47 47 35 50 0Z"/></svg>
+<div class="body">
+<div style="display:grid;grid-template-columns:1fr 560px;gap:50px;align-items:center">
+<div>
+<h2 class="split" style="font:700 104px/.95 var(--s);letter-spacing:-.04em;--dl:.1s">Nos vemos en <span class="hot">2027.</span></h2>
+<p class="lede a" style="--dl:.9s;max-width:none;font-size:24px">Hotmart no te dice qué hacer: te compartimos lo que vemos en el mercado para que decidas con más información. Si quieres profundizar en los datos de tu nicho, habla con tu equipo de Hotmart.</p>
+<div class="mg a" style="--dl:1.2s">
+<p><b>Universo</b>Cuentas de Hotmart de Latinoamérica de habla hispana y del mercado hispano de Estados Unidos.</p>
+<p><b>Periodo</b>1 de enero a 30 de noviembre de 2026 vs. el mismo periodo de 2025.</p>
+</div>
+<div class="a" style="--dl:1.4s;margin-top:26px"><a class="cta" id="bKick" href="#kickoff-externo">Apartar la fecha del Kick Off · 21 de enero</a></div>
+</div>
+<div class="y27 a pop" style="--dl:.5s" aria-hidden="true"><img src="img/r-20.webp" alt="" width="755" height="500"><img src="img/r-27.webp" alt="" width="785" height="428"></div>
+</div>
+<p class="legal a" style="--dl:1.6s"><b>Aviso legal.</b> Este reporte se elabora con datos agregados y anonimizados de la plataforma Hotmart, con fines exclusivamente informativos. Las cifras son referencias de mercado basadas en comportamiento histórico; no constituyen asesoría ni recomendación individual y no garantizan resultados futuros. Los resultados de cada negocio dependen de su nicho, oferta, audiencia y ejecución, y las decisiones de negocio son responsabilidad de cada creador.</p>
+</div>
+</section>
+
+<section class="slide bg-o" id="bloqueado" data-bg="#FF4001" data-warp="2.2">
+<img class="brand" src="logos/ES_Hotmart_Logo_02_Color_Negative.svg" alt="Hotmart">
+<div class="lockart a pop" style="--dl:.6s" aria-hidden="true"><svg class="burst" viewBox="0 0 100 100"><path fill="#FFD451" d="M50 0 57 30 85 15 70 43 100 50 70 57 85 85 57 70 50 100 43 70 15 85 30 57 0 50 30 43 15 15 43 30Z"/></svg><svg class="lock" viewBox="0 0 100 110"><path d="M28 50V34a22 22 0 0 1 44 0v16" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round"/><rect x="14" y="48" width="72" height="58" rx="12" fill="#F7F2EA" stroke="#111" stroke-width="6"/><path transform="translate(41 63) scale(.09)" fill="#FF4001" d="M100.886 230.84C72.0496 230.84 48.6523 206.912 48.6523 177.406C48.6523 147.9 72.0251 123.972 100.886 123.972C129.747 123.972 153.12 147.9 153.12 177.406C153.12 206.912 129.747 230.84 100.886 230.84ZM195.684 131.845C192.075 119.031 186.856 106.536 179.384 94.1882C179.384 94.1882 172.336 82.5181 169.38 78.9819C168.661 78.0673 167.191 79.0799 167.746 80.1171C168.587 81.8566 169.339 83.9799 168.808 86.0869C167.942 88.6267 165.108 90.4152 162.487 89.4924C161.793 89.1984 161.139 88.79 160.56 88.1857C157.865 85.4091 156.493 80.8357 154.737 75.0129C153.169 69.8435 151.25 63.3918 147.738 56.4257C142.062 45.1149 135.325 39.8719 135.063 39.6514C134.729 39.3901 134.247 39.3901 133.887 39.6514C133.528 39.9209 133.381 40.3538 133.528 40.7866C133.553 40.8846 136.386 50.2109 130.931 57.2669C128.767 60.0925 125.451 61.783 121.597 62.028C117.726 62.2648 113.904 60.9908 111.592 58.696C105.892 52.9712 105.222 42.8201 105.337 37.2831C105.696 18.8184 111.274 5.89059 114.189 1.61128C114.451 1.25195 114.434 0.745614 114.14 0.378116C113.855 0.0351174 113.397 -0.103715 112.989 0.0841172C90.4082 9.90041 74.0505 26.6175 65.7123 48.4469C61.0002 61.4237 58.9585 67.3445 57.2925 71.0685C55.7572 74.4739 54.3362 76.0501 52.8907 76.9158C52.0986 77.3976 51.1104 77.6671 50.1222 77.7161C48.6523 77.5691 41.3676 76.2216 47.7131 64.037C48.2439 63.0243 46.8474 61.9872 46.0798 62.8283L41.0736 68.3408C40.8531 68.5858 40.6163 68.8226 40.3958 69.0676L39.5546 69.9905C39.4076 70.162 39.2933 70.3008 39.1708 70.4723C23.3929 88.5042 12.3598 111.559 6.00611 132.898C0.322139 153.429 -0.0453586 169.787 0.00364121 176.026V177.406C0.00364121 204.977 10.4896 230.881 29.5587 250.391C48.6033 269.869 73.9525 280.624 100.886 280.624C127.82 280.624 153.169 269.893 172.213 250.391C191.258 230.889 201.768 204.977 201.768 177.398C201.768 159.823 199.506 145.524 195.684 131.836"/></svg></div>
+<div class="body" style="max-width:900px;position:relative;z-index:2">
+<p class="ey a" style="--dl:0s">Fin de la vista previa</p>
+<h2 class="split" style="font:700 92px/1 var(--s);letter-spacing:-.04em;margin-top:24px;--dl:.1s">Lo mejor viene <span class="hot">en las siguientes páginas.</span></h2>
+<p class="lede a" style="--dl:.8s;max-width:820px">Deja tus datos y desbloquea el reporte completo: 3 capítulos más, <b>el especial de Black November</b>, <b>las 7 reglas para 2027</b> y <b>tu nicho en una página</b>. Solo lo puedes leer aquí.</p>
+<div class="a" style="--dl:1.1s;margin-top:40px"><button class="cta" id="bUnlock">Desbloquear el reporte completo</button></div>
+</div>
+</section>
+
+</div>
+</main>
+<div class="hud">
+<span id="count">01 / 18</span>
+<button id="bPrev" aria-label="Página anterior"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<div class="bar"><i id="prog"></i></div>
+<button id="bNext" aria-label="Página siguiente"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+<span class="hint">← → avanzar · F pantalla completa</span>
+<button id="bFull" aria-label="Pantalla completa"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="lbl">Pantalla completa</span></button>
+</div>
+<script>
+{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const stage=document.getElementById('stage'),all=[...document.querySelectorAll('.slide')],lockS=document.getElementById('bloqueado');
+const PREVIEW=5;let unlocked=false;try{unlocked=localStorage.getItem('hm26_unlocked')==='1'}catch(e){}
+let slides=[],N=0;const build=()=>{const real=all.filter(s=>s!==lockS);slides=unlocked?real:real.slice(0,PREVIEW).concat([lockS]);N=slides.length};build();
+let cur=-1;
+const fit=()=>stage.style.setProperty('--k',Math.min(innerWidth/1600,innerHeight/900));
+addEventListener('resize',fit);fit();
+/* datos de gráficos */
+const growth=[['Salud y Deportes',84],['Educación',46],['Tecnología y Software',46],['Finanzas y Negocios',35],['Idiomas',14]];
+document.getElementById('growth').innerHTML='<p class="lb">Crecimiento de la facturación vs. 2025</p>'+growth.map(([n,v],i)=>`<div class="mt"><span>${n}</span><div class="rail"><i class="${i?'':'hotf'}" style="--w:${Math.round(v/84*100)}%;--dl:${(.9+i*.12).toFixed(2)}s"></i></div><b>+${v}%</b></div>`).join('')+'<p class="txt" style="font-size:16px;margin-top:4px">Salud ya es cerca del <b>15%</b> de la región, con <b>+86%</b> en transacciones. Carrera y Marketing siguen siendo los nichos más grandes: ahí gana quien diferencia su oferta.</p>';
+const M=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+const H=[['Carrera y Desarrollo',[14,7,7,4,3,5,4,8,7,17,18,6]],['Salud y Deportes',[12,5,4,3,6,3,5,13,7,15,12,13]],['Educación',[2,5,7,4,9,11,13,13,6,10,11,7]],['Marketing y Ventas',[2,13,6,5,9,6,6,10,6,15,12,10]],['Finanzas y Negocios',[6,13,9,3,6,10,11,6,3,14,17,3]],['Espiritualidad',[9,11,12,13,5,5,8,10,7,7,6,7]],['Idiomas',[13,7,5,2,14,10,4,11,5,10,17,4]]];
+const cs=v=>v>=11?'background:#FF4001;color:#fff;font-weight:700':v>=9?'background:#FF9466;color:#111':v===8?'background:#FFD0BA;color:#111':'background:#ECE6DC;color:#8a837a';
+document.getElementById('hm').innerHTML='<span class="h"></span>'+M.map(m=>`<span class="h">${m}</span>`).join('')+H.map(([n,vs],r)=>`<span class="n">${n}</span>`+vs.map((v,c)=>`<span class="c" style="${cs(v)};--dl:${(.8+r*.06+c*.035).toFixed(2)}s"></span>`).join('')).join('');
+/* Black November: aprendizajes */
+{const AP=[
+ {t:'Empieza antes de la Black',s:'Quien creció ya venía en alza antes del 5 de octubre.',h:'Calienta la audiencia antes del pico',x:'1.6x',xs:'más frecuente llegar a la temporada con septiembre en alza',c:[['Crecieron',37],['Retrocedieron',23]],cu:'%',cap:'% de creadores con el mes previo a la temporada al menos 20% arriba de su promedio de junio a agosto',p:'La Black empieza antes de la Black: lista, contenido y preventa en septiembre hacen que la temporada encuentre a tu audiencia lista para comprar.',tool:'Programa de Afiliados para sumar alcance antes del pico'},
+ {t:'Una oferta hecha para la Black',s:'Un motivo propio, no la oferta de siempre con descuento.',h:'Diseña algo que solo existe en la temporada',x:'66%',xs:'de quienes crecieron creó una oferta nueva para la Black',c:[['Crecieron',66],['Retrocedieron',39]],cu:'%',cap:'% de creadores con una oferta creada desde finales de agosto que pesó al menos 20% de su temporada',p:'Una oferta con fecha, bono o combo exclusivo le da al comprador una razón clara para decidir ahora, y a ti una campaña que se puede medir.',tool:'Ofertas y cupones exclusivos en tu checkout'},
+ {t:'Vende tu escalera',s:'Cada comprador ve su siguiente paso contigo.',h:'Más productos, más caminos para comprar',x:'86%',xs:'de quienes crecieron vendió 3 o más productos en la temporada',c:[['Crecieron',86],['Retrocedieron',64]],cu:'%',cap:'% de creadores que vendieron 3 o más productos distintos en la Black',p:'Entrada para quien llega, complemento para quien compra y premium para quien ya confía en ti: la escalera multiplica el valor de cada visita.',tool:'Order Bump y Upsell 1-Click'},
+ {t:'Empieza por tu base',s:'Tus clientes son tu audiencia más rentable.',h:'Quien ya te compró, compra más',x:'2.3x',xs:'gasta el cliente que vuelve frente a uno nuevo',c:[['Cliente que vuelve',100],['Cliente nuevo',44]],cu:'idx',lab:['2.3x','1x'],cap:'Ticket promedio por compra en la Black November 2026',p:'Antes de salir a buscar clientes nuevos en la semana más cara del año, ofrécele a tu base una oferta exclusiva y el siguiente escalón.',tool:'Recuperación de carritos abandonados y ofertas para clientes'},
+ {t:'Sube el valor',s:'No solo bajes el precio: el valor sostiene el ticket.',h:'Valor agregado sobre descuento',x:'1.5x',xs:'ticket promedio de quienes crecieron',c:[['Crecieron',100],['Retrocedieron',68]],cu:'idx',lab:['1.5x','1x'],cap:'Ticket promedio por compra en la Black, índice',p:'Bonos, acompañamiento o acceso extendido hacen que el precio se sienta justo sin regalar tu margen.',tool:'Cuotas Inteligentes para que un ticket más alto quepa en el bolsillo'}];
+const L=document.getElementById('apList'),P=document.getElementById('apPanel');
+L.innerHTML=AP.map((a,i)=>`<button class="it" type="button" role="tab" aria-controls="apPanel" aria-selected="false" data-i="${i}"><span class="n">0${i+1}</span><span><strong>${a.t}</strong><em>${a.s}</em></span><span class="ar" aria-hidden="true">→</span></button>`).join('');
+const show=i=>{const a=AP[i];L.querySelectorAll('.it').forEach((b,j)=>b.setAttribute('aria-selected',j===i));const max=Math.max(...a.c.map(c=>c[1]));
+P.innerHTML=`<div class="fade"><p class="hl">Aprendizaje 0${i+1} · ${a.h}</p><h3>${a.t}</h3></div><div class="row fade"><div class="bigx">${a.x}<small>${a.xs}</small></div><div>${a.c.map((c,j)=>`<div class="r ${j===0?'g':''}"><span>${c[0]}</span><div class="tr"><i style="--w:${(c[1]/max*100).toFixed(0)}%"></i></div><b>${a.cu==='%'?c[1]+'%':a.lab[j]}</b></div>`).join('')}<p class="cap">${a.cap}</p></div></div><div class="tx fade"><p>${a.p}</p><div class="tool"><b>En Hotmart</b>${a.tool}</div></div>`};
+L.addEventListener('click',e=>{const b=e.target.closest('.it');if(!b)return;e.stopPropagation();show(+b.dataset.i)});show(0)}
+/* palabras animadas, conservando los <span class="hot"> */
+let wi=0;
+const split=(el)=>{for(const n of [...el.childNodes]){if(n.nodeType===3){const parts=n.textContent.split(/(\s+)/);const f=document.createDocumentFragment();for(const p of parts){if(!p)continue;if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(' '));continue}const s=document.createElement('span');s.className='w';s.style.setProperty('--i',wi++);s.textContent=p;f.appendChild(s)}n.replaceWith(f)}else if(n.nodeType===1)split(n)}};
+document.querySelectorAll('.split').forEach(el=>{wi=0;split(el)});
+const fmt=(v,dec)=>v.toLocaleString('es-MX',{minimumFractionDigits:dec,maximumFractionDigits:dec});
+const counters=s=>s.querySelectorAll('.count[data-to]').forEach(el=>{const to=+el.dataset.to,dec=+(el.dataset.dec||0);if(reduce){el.textContent=fmt(to,dec);return}const host=el.closest('[style*="--dl"]');const d=host?(parseFloat(getComputedStyle(host).getPropertyValue('--dl'))*1000||0):0;el.textContent=fmt(0,dec);clearTimeout(el._t);cancelAnimationFrame(el._r);el._t=setTimeout(()=>{const t0=performance.now(),dur=1700;const st=t=>{const p=Math.min(1,(t-t0)/dur);el.textContent=fmt(to*(1-Math.pow(1-p,4)),dec);if(p<1)el._r=requestAnimationFrame(st)};el._r=requestAnimationFrame(st)},d+150)});
+const restart=s=>{s.classList.remove('on');void s.offsetWidth;s.classList.add('on')};
+/* navegación */
+const go=i=>{i=Math.max(0,Math.min(N-1,i));if(i===cur)return;const prev=slides[cur];
+if(prev){prev.classList.add('out');setTimeout(()=>{if(slides[cur]!==prev)prev.classList.remove('on');prev.classList.remove('out')},560)}
+cur=i;slides[cur].classList.remove('out');restart(slides[cur]);counters(slides[cur]);
+document.getElementById('count').textContent=unlocked?String(cur+1).padStart(2,'0')+' / '+String(N).padStart(2,'0'):(slides[cur]===lockS?'Vista previa':'Vista previa · '+String(cur+1).padStart(2,'0')+' / '+String(all.length-1).padStart(2,'0'));
+document.getElementById('prog').style.setProperty('--p',(cur+1)/N);
+clearTimeout(window._bg);window._bg=setTimeout(()=>{document.body.style.background=slides[cur].dataset.bg},prev?300:0);
+
+try{history.replaceState(null,'','#'+slides[cur].id)}catch(e){}};
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){if(e.target.tagName==='BUTTON'&&e.key===' ')return;e.preventDefault();go(cur+1)}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}else if(e.key==='Home')go(0);else if(e.key==='End')go(N-1);else if(e.key==='f'||e.key==='F')full()});
+document.getElementById('deck').addEventListener('click',e=>{const a=e.target.closest('a');if(a){e.preventDefault();const j=slides.findIndex(s=>'#'+s.id===a.getAttribute('href'));go(j>=0?j:slides.indexOf(lockS));return}if(e.target.closest('button'))return;go(e.clientX>innerWidth*.3?cur+1:cur-1)});
+document.getElementById('bPrev').addEventListener('click',()=>go(cur-1));
+document.getElementById('bNext').addEventListener('click',()=>go(cur+1));
+let tx=null;
+addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>40)go(cur+(dx<0?1:-1));tx=null});
+const inFrame=window.parent!==window,canFS=!!(document.fullscreenEnabled||document.webkitFullscreenEnabled);
+function full(){const el=document.documentElement,on=document.fullscreenElement||document.webkitFullscreenElement;
+if(canFS){try{const r=on?(document.exitFullscreen||document.webkitExitFullscreen).call(document):(el.requestFullscreen||el.webkitRequestFullscreen).call(el);if(r&&r.catch)r.catch(()=>{})}catch(_){}return}
+if(inFrame){try{window.open(location.pathname+location.hash,'_blank')}catch(_){}}}
+const bFull=document.getElementById('bFull');if(!canFS&&!inFrame)bFull.style.display='none';
+bFull.addEventListener('click',e=>{e.stopPropagation();full()});
+document.getElementById('bUnlock').addEventListener('click',e=>{e.stopPropagation();if(!inFrame){location.href='index.html#descarga';return}try{parent.postMessage({type:'hm26-form'},'*')}catch(_){}});
+document.getElementById('bKick').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();if(!inFrame){location.href='index.html#kickoff';return}try{parent.postMessage({type:'hm26-goto',id:'kickoff'},'*')}catch(_){}});
+addEventListener('message',e=>{if(e.source!==parent||!e.data||e.data.type!=='hm26-unlock'||unlocked)return;unlocked=true;const wasLock=slides[cur]===lockS;lockS.classList.remove('on');build();const t=wasLock?PREVIEW:cur;cur=-1;go(t)});
+const start=slides.findIndex(s=>'#'+s.id===location.hash);
+go(start>0?start:0);
+addEventListener('hashchange',()=>{const j=slides.findIndex(s=>'#'+s.id===location.hash);if(j>=0)go(j)});
+}
+</script>
+</body>
+</html>
