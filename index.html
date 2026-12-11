@@ -37,24 +37,33 @@ h1,h2,h3,p{margin:0}h1,h2{font-weight:700;letter-spacing:-.03em;line-height:1.02
 <style>
 .intro{position:fixed;inset:0;z-index:100;background:var(--blk);display:grid;place-items:center;overflow:hidden}
 .intro.gone{display:none}
-.intro .stack{display:grid;justify-items:center;gap:6px;position:relative;z-index:2}
-.intro .lg{width:min(260px,60vw);opacity:0;animation:fadeup .6s var(--soft) .15s forwards}
-.intro .pr{font:400 15px/1 var(--s);letter-spacing:.6em;color:#ddd;opacity:0;animation:fadeup .6s var(--soft) .5s forwards;margin-bottom:22px}
+.intro.leave{animation:introOut .55s ease forwards}
+@keyframes introOut{to{opacity:0;transform:scale(1.04)}}
+.intro .stack{display:grid;justify-items:center;gap:14px;position:relative;z-index:2;animation:stackOut .45s ease 1.9s forwards}
+@keyframes stackOut{to{opacity:0;transform:translateY(-18px) scale(.96)}}
+.intro .lg{width:min(300px,64vw);opacity:0;animation:fadeup .7s var(--soft) .15s forwards}
+.intro .pr{font:400 16px/1 var(--s);letter-spacing:.6em;color:#ddd;opacity:0;animation:fadeup .6s var(--soft) .65s forwards}
 @keyframes fadeup{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.intro .bx{width:min(240px,52vw);position:relative;z-index:2;opacity:0;animation:drop .7s var(--ease) .8s forwards,wig .5s ease-in-out 1.6s 2,jump .7s var(--ease) 2.6s forwards;transform-origin:50% 90%}
-@keyframes drop{from{opacity:0;transform:translateY(-120px) scale(.7)}60%{opacity:1;transform:translateY(0) scaleY(.88) scaleX(1.08)}to{opacity:1;transform:none}}
-@keyframes wig{25%{rotate:-7deg}75%{rotate:7deg}}
-@keyframes jump{to{opacity:1;transform:translateY(-14px) rotate(-8deg) scale(1.06)}}
-.intro .beam{position:absolute;left:50%;bottom:62%;width:min(300px,60vw);height:70vh;translate:-50% 0;background:linear-gradient(0deg,var(--yel),rgba(255,212,81,0));clip-path:polygon(0 0,100% 0,72% 100%,28% 100%);opacity:0;transform-origin:bottom;animation:beam .5s ease-out 2.9s forwards;z-index:1}
-.intro .lg,.intro .pr{position:relative;z-index:2}
-@keyframes beam{from{transform:scaleY(.2)}to{opacity:.85;transform:none}}
-.intro .iris{position:absolute;left:50%;top:55%;width:10px;height:10px;border-radius:50%;translate:-50% -50%;background:var(--yel);box-shadow:0 0 0 0 var(--lil);z-index:3;transform:scale(0);animation:iris .9s cubic-bezier(.7,0,.3,1) 3.3s forwards}
+.intro .iris{position:absolute;left:50%;top:50%;width:10px;height:10px;border-radius:50%;translate:-50% -50%;background:var(--yel);box-shadow:0 0 0 0 var(--lil);z-index:3;transform:scale(0);animation:iris .9s cubic-bezier(.7,0,.3,1) 2.05s forwards}
 @keyframes iris{40%{box-shadow:0 0 0 30px var(--lil)}to{transform:scale(400);box-shadow:0 0 0 0 var(--lil)}}
-.intro .skip{position:absolute;right:20px;bottom:20px;z-index:4;background:none;border:2px solid #555;color:#ddd;font:700 14px var(--s);padding:12px 18px;border-radius:99px;cursor:pointer;min-height:44px}
+.intro .rvw{position:absolute;z-index:4;width:min(520px,76vw);opacity:0;animation:revPop .9s cubic-bezier(.2,.9,.25,1.3) 2.65s forwards}
+.intro .rvw img{width:100%;display:block}
+@keyframes revPop{from{opacity:0;transform:scale(.3) rotate(-8deg)}to{opacity:1;transform:none}}
+.intro .iz{position:absolute;z-index:4;opacity:0;animation:revPop .7s cubic-bezier(.2,.9,.25,1.3) forwards,spin 14s linear infinite}
+.intro .iz.a{width:min(110px,22vw);right:calc(50% - min(380px,46vw));top:calc(50% - min(260px,40vw));animation-delay:3s,3.7s}
+.intro .iz.b{width:min(70px,15vw);left:calc(50% - min(360px,44vw));top:calc(50% + min(120px,22vw));animation-delay:3.15s,3.85s}
+.intro .iz.c{width:min(34px,8vw);left:calc(50% - min(300px,38vw));top:calc(50% - min(190px,30vw));animation-delay:3.3s,4s}
+.intro .iz.d{width:min(28px,7vw);right:calc(50% - min(320px,40vw));top:calc(50% + min(170px,30vw));animation-delay:3.4s,4.1s}
+.intro .skip{position:absolute;right:20px;bottom:20px;z-index:5;background:rgba(13,13,13,.55);border:2px solid rgba(255,255,255,.35);color:#fff;font:700 14px var(--s);padding:12px 18px;border-radius:99px;cursor:pointer;min-height:44px}
 </style>
 <div class="intro" id="intro" aria-hidden="true">
-<div class="stack"><div class="beam"></div><img class="lg" src="logos/ES_Hotmart_Logo_02_Color_Negative.svg" alt="" width="260" height="60"><span class="pr">presenta:</span><img class="bx" src="img/w-caja-cerrada.webp" alt="" width="682" height="696"></div>
+<div class="stack"><img class="lg" src="logos/ES_Hotmart_Logo_02_Color_Negative.svg" alt="" width="260" height="60"><span class="pr">presenta:</span></div>
 <div class="iris"></div>
+<div class="rvw"><img src="img/r-review.webp" alt="" width="900" height="768"></div>
+<img class="iz a" src="img/w-estrella.webp" alt="" width="494" height="501">
+<svg class="iz b" viewBox="0 0 100 100"><path fill="#FF4001" d="M50 0C53 35 65 47 100 50C65 53 53 65 50 100C47 65 35 53 0 50C35 47 47 35 50 0Z"/></svg>
+<svg class="iz c" viewBox="0 0 100 100"><path fill="#fff" d="M50 0C53 35 65 47 100 50C65 53 53 65 50 100C47 65 35 53 0 50C35 47 47 35 50 0Z"/></svg>
+<svg class="iz d" viewBox="0 0 100 100"><path fill="#fff" d="M50 0C53 35 65 47 100 50C65 53 53 65 50 100C47 65 35 53 0 50C35 47 47 35 50 0Z"/></svg>
 <button class="skip" id="skip" type="button">Saltar intro</button>
 </div>
 
@@ -555,7 +564,7 @@ const flame='<svg viewBox="0 0 202 281" aria-hidden="true"><path fill="#fff" d="
 /* intro */
 const intro=document.getElementById('intro');let seen=false;try{seen=sessionStorage.getItem('rv26_intro')==='1'}catch(e){}
 const endIntro=()=>{intro.classList.add('gone');document.body.style.overflow='';try{sessionStorage.setItem('rv26_intro','1')}catch(e){}};
-if(reduce||seen)endIntro();else{document.body.style.overflow='hidden';setTimeout(endIntro,4300);document.getElementById('skip').addEventListener('click',endIntro)}
+if(reduce||seen)endIntro();else{document.body.style.overflow='hidden';setTimeout(()=>intro.classList.add('leave'),4700);setTimeout(endIntro,5250);document.getElementById('skip').addEventListener('click',endIntro)}
 /* tarjetas */
 /* voces */
 const V=[['viny','Viny Loureiro','Fundador de Dynamis','Va a funcionar hasta que deje de funcionar. Y cuando deje de funcionar, ya es tarde.',1],
