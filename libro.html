@@ -690,7 +690,7 @@ document.getElementById('count').textContent=unlocked?String(cur+1).padStart(2,'
 document.getElementById('prog').style.setProperty('--p',(cur+1)/N);
 clearTimeout(window._bg);window._bg=setTimeout(()=>{document.body.style.background=slides[cur].dataset.bg},prev?300:0);
 
-try{history.replaceState(null,'','#'+slides[cur].id)}catch(e){}};
+if(!inFrame){try{history.replaceState(null,'','#'+slides[cur].id)}catch(e){}}};
 addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){if(e.target.tagName==='BUTTON'&&e.key===' ')return;e.preventDefault();go(cur+1)}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}else if(e.key==='Home')go(0);else if(e.key==='End')go(N-1);else if(e.key==='f'||e.key==='F')full()});
 document.getElementById('deck').addEventListener('click',e=>{const a=e.target.closest('a');if(a){e.preventDefault();const j=slides.findIndex(s=>'#'+s.id===a.getAttribute('href'));go(j>=0?j:slides.indexOf(lockS));return}if(e.target.closest('button'))return;go(e.clientX>innerWidth*.3?cur+1:cur-1)});
 document.getElementById('bPrev').addEventListener('click',()=>go(cur-1));
