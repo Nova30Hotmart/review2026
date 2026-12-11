@@ -1,6 +1,6 @@
 {
   "cleanUrls": false,
   "headers": [
-    { "source": "/(img|fonts|logos)/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] }
+    { "source": "/(img|fonts|logos)/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }, { "key": "Access-Control-Allow-Origin", "value": "*" }] }
   ]
 }
