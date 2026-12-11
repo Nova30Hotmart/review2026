@@ -2,7 +2,19 @@
 // Variables de entorno en Vercel: BREVO_API_KEY (de la cuenta Hotmart) y BREVO_LIST_ID.
 const clip = (v, n = 200) => String(v ?? '').trim().slice(0, n);
 
+const ALLOWED = /^https:\/\/([a-z0-9-]+\.)*(hotmart\.app|hotmart\.com|hotmartcomunidades\.com)$/i;
+
 module.exports = async (req, res) => {
+  // CORS: permite que la versión de Launchpad (hotmart.app) use este mismo endpoint.
+  const origin = req.headers.origin || '';
+  if (ALLOWED.test(origin)) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Vary', 'Origin');
+    res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  }
+  if (req.method === 'OPTIONS') return res.status(204).end();
+
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
     return res.status(405).json({ ok: false, error: 'method_not_allowed' });
